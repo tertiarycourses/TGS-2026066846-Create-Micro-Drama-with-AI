@@ -43,3 +43,7 @@ courseware/.~lock.*
 !/.claude/skills/courseware-build/build/
 !/.claude/skills/courseware-build/assets/
 .claude/skills/courseware-build/build/icons/
+
+# Brochure build data and the Assessment Summary Record (course admin, published on Drive and the TMS, not GitHub)
+courseware/brochure/
+**/Assessment Summary Record*
