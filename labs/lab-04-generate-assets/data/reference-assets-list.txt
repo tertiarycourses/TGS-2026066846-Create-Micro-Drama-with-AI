@@ -1,0 +1,14 @@
+REFERENCE ASSET LIST FOR EPISODE 1 (what the trainer's demo produced; use it if you run out of credits)
+Fictional training data: Ondeh Days, The Kueh Heiress, every person and every number are invented for this course.
+
+char-mei-lin.png     character sheet: front, three-quarter and profile views of Mei Lin
+bg-shop-night.png    the empty shop at night: glass counter, mosaic floor, one warm bulb
+shot-01.mp4          hands spread the recipe cards; one gap (3 s used)
+shot-02.mp4          Mei Lin counts the cards (8 s used)
+shot-04.mp4          Darren steps through the shutter with a blank sheet (7 s used)
+shot-06.mp4          Mei Lin looks from the paper to the tin (10 s used)
+shot-08.mp4          Mei Lin's eyes lift from the phone (4 s used, then black)
+voice-mei-lin.mp3    two voice-over lines and 'To who?'
+voice-darren.mp3     'Thirty days, Mei Lin...' and 'I can't say.'
+voice-ah-ma.mp3      the voice note
+Built in the editor: the 1978 photograph push-in (shot 3), the sale notice (shot 5), the phone waveform (shot 7), the end card.

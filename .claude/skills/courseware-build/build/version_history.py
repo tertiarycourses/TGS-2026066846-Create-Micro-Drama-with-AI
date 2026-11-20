@@ -1,0 +1,11 @@
+"""Document Version Control Record rows shared by the Lesson Plan and the Learner Guide.
+One row per version, about 250 characters at most (detail goes in courseware/CHANGELOG.md)."""
+import course_data as C
+
+VERSIONS = [
+    ("1.0", C.VERSION_DATE,
+     "First release. Aligned to Course Proposal CP_CASL_TIA_Create Micro Drama with AI V2: six learning outcomes at 140 minutes each "
+     "over two days, six labs on one series, and 120 minutes of assessment on Day 2.", C.TRAINER),
+]
+assert VERSIONS[-1][0] == C.VERSION.lstrip("v"), "add a VERSIONS row for the new course_data.VERSION"
+assert all(len(r[2]) <= 260 for r in VERSIONS)
