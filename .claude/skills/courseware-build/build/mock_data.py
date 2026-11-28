@@ -269,8 +269,10 @@ _PD = ("SHOT TYPE: medium shot, static camera, vertical 9:16. SUBJECT: a man, 30
        "ACTION: he steps through a half-open shutter and holds out a blank sheet of paper. LIGHTING: blue streetlight behind him, warm bulb on his face. "
        "STYLE: photorealistic drama, shallow depth of field, 35mm film grain. AVOID: readable text on the paper, a second person.")
 LOG_REF = _csv([LOG_HEAD,
- ["char-mei-lin", "1", "Higgsfield image", "Character reference sheet, vertical 9:16: one woman, 27, low ponytail, pale blue office shirt, rolled sleeves, thin silver watch; front, three-quarter and profile views; plain warm-grey background; no text.", "three matching views; matches the character sheet row", "", "yes"],
- ["bg-shop-night", "1", "Higgsfield image", "Empty heritage kueh shop interior at night, vertical 9:16: glass counter, mosaic floor, one warm bulb, blue streetlight through shutter slats; no people; no readable signs.", "matches; reused as the location still", "", "yes"],
+ ["MeiLinSheet", "1", "Higgsfield image", "Character reference sheet, landscape 16:9, three panels on plain grey: one woman, 27, low ponytail, pale blue office shirt, rolled sleeves, thin silver watch; panel 1 full body front with no head, panel 2 full body back, panel 3 face close-up; no text.", "a face also appeared in panel 1: two faces on the sheet", "", "no"],
+ ["MeiLinSheet", "2", "Higgsfield image", "Same prompt, with 'cropped at the neck, NO head and no face visible' added to panel 1 and 'exactly one face on the sheet' at the end.", "one face only, in panel 3; matches the character table", "PANEL 1: cropped at the neck, no head", "yes"],
+ ["TinSheet", "1", "Higgsfield image", "Prop reference sheet, landscape 16:9, plain grey: six views of one dented vintage biscuit tin: closed, three-quarter, lid off with one gap in the cards, the gap close up, lining peeled back, half a torn card; no readable handwriting.", "same tin in all six views", "", "yes"],
+ ["ShopNight", "1", "Higgsfield image", "Empty heritage kueh shop interior at night, vertical 9:16, three-quarter view from the doorway: glass counter, mosaic floor, one warm bulb, blue streetlight through shutter slats; no people; no readable signs.", "matches; reused as the location still", "", "yes"],
  ["1", "1", "Higgsfield video", _P1, "tin opens but the cards are hidden by the lid; gap not visible", "", "no"],
  ["1", "2", "Higgsfield video", _P2, "gap visible; camera angle too low to read the row of cards", "ACTION: lid already off, hands spread the cards", "no"],
  ["1", "3", "Higgsfield video", _P3, "matches the shot list: gap clear in the first second", "SHOT TYPE: from directly above", "yes"],
@@ -279,13 +281,14 @@ LOG_REF = _csv([LOG_HEAD,
  ["voice-ah-ma", "1", "Higgsfield audio", "Elderly woman, warm, slightly breathless, slow: 'Mei Mei, if you are hearing this, the tin is yours now. One thing. Don't trust Vivian...'", "right age and warmth; last word trails off", "", "yes"],
  ["DISCLOSURE", "", "", "All video, images and voices in Episode 1 are AI-generated. AI label ON for TikTok, Reels and Shorts; caption states 'AI-generated fiction'. No real person, brand or cloned voice.", "", "", ""],
 ])
-LOG_T = _csv([LOG_HEAD, ["char-mei-lin", "1", "", "", "", "", ""], ["bg-shop-night", "1", "", "", "", "", ""], ["1", "1", "", "", "", "", ""],
+LOG_T = _csv([LOG_HEAD, ["MeiLinSheet", "1", "", "", "", "", ""], ["TinSheet", "1", "", "", "", "", ""], ["ShopNight", "1", "", "", "", "", ""], ["1", "1", "", "", "", "", ""],
               ["1", "2", "", "", "", "", ""], ["DISCLOSURE", "", "", "", "", "", ""]])
 ASSET_LIST = f"""REFERENCE ASSET LIST FOR EPISODE 1 (what the trainer's demo produced; use it if you run out of credits)
 {NOTE}
 
-char-mei-lin.png     character sheet: front, three-quarter and profile views of Mei Lin
-bg-shop-night.png    the empty shop at night: glass counter, mosaic floor, one warm bulb
+MeiLinSheet.png      character sheet: front without the head, back, face close-up of Mei Lin
+TinSheet.png         prop sheet: the tin closed, open, with the gap, the lining and the torn half card
+ShopNight.png        the empty shop at night, three-quarter view: glass counter, mosaic floor, one warm bulb
 shot-01.mp4          hands spread the recipe cards; one gap (3 s used)
 shot-02.mp4          Mei Lin counts the cards (8 s used)
 shot-04.mp4          Darren steps through the shutter with a blank sheet (7 s used)
@@ -310,7 +313,7 @@ by = defaultdict(list)
 for r in work: by[r["shot"].strip()].append(r)
 refined = [s for s, rs in by.items() if len(rs) >= 2]
 checks = [
- ("a character sheet and at least 3 video shots are logged", any("char" in s.lower() for s in by) and len({r["shot"] for r in video}) >= 3),
+ ("a character sheet and at least 3 video shots are logged", any("char" in s.lower() or ("sheet" in s.lower() and any("character" in (r.get("prompt") or "").lower() for r in rs)) for s, rs in by.items()) and len({r["shot"] for r in video}) >= 3),
  ("every video prompt names shot type, subject, action, lighting and style", bool(video) and all(all(p in r["prompt"].upper() for p in PARTS) for r in video)),
  ("every video prompt asks for vertical 9:16", bool(video) and all("9:16" in r["prompt"] for r in video)),
  ("at least one shot has two or more versions", bool(refined)),

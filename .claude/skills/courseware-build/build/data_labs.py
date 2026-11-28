@@ -12,7 +12,7 @@ CC = "CapCut desktop"
 
 LABS = [
 # ============================================================================================ LAB 1
-dict(num=1, goal="Time the hook, turn and cliffhanger of one real episode, and set the format rules for your own series.", code="01", slug="lab-01-format-teardown", label="Lab 1", topic=1, day=1, minutes=30, lo="LO1", icon="phone",
+dict(num=1, goal="Time the hook, turn and cliffhanger of one real episode, and set the format rules for your own series.", code="01", slug="lab-01-format-teardown", skills=[], label="Lab 1", topic=1, day=1, minutes=30, lo="LO1", icon="phone",
  title="Format Teardown: Why You Kept Watching", short="Format teardown",
  hook="Before you write a word, take one episode apart and find the second it hooked you.",
  scenario="Ondeh Days, a heritage kueh shop in Joo Chiat, has hired you as showrunner of its first micro drama, The Kueh Heiress. "
@@ -73,12 +73,12 @@ dict(num=1, goal="Time the hook, turn and cliffhanger of one real episode, and s
  challenge="Tear down a second episode from a different series and compare the hook times. Which one won you faster, and what did it show in its first frame?",
 ),
 # ============================================================================================ LAB 2
-dict(num=2, goal="Build a series bible: a logline, three characters and a six-episode arc in which every episode ends on an open question.", code="02", slug="lab-02-series-bible", label="Lab 2", topic=2, day=1, minutes=35, lo="LO2", icon="book",
+dict(num=2, goal="Build a series bible: a logline, three characters and a six-episode arc in which every episode ends on an open question.", code="02", slug="lab-02-series-bible", skills=["micro-drama-story", "micro-drama-showrunner"], label="Lab 2", topic=2, day=1, minutes=35, lo="LO2", icon="book",
  title="Series Bible: Six Episodes That Pull You to the Next", short="Series bible", shot="Practical Exam Task 1",
  hook="A pretty clip gets one view. A premise with a question gets six.",
  scenario="Ondeh Days wants six episodes that make viewers care about a kueh shop. You will conceptualise the premise, design three characters "
           "who each want something, and construct a six-episode arc in which every episode ends on a reason to watch the next.",
- tools=AI + " as a writers' room · a spreadsheet",
+ tools=AI + " as a writers' room (Claude can load the micro-drama-story skill) · a spreadsheet",
  human="You choose the premise and every cliffhanger. The assistant pitches options and stress-tests yours.",
  paradigm="Pitch, choose, stress-test",
  deliverables=["outputs/series-bible.csv: logline, three character rows and six arc rows",
@@ -105,7 +105,9 @@ dict(num=2, goal="Build a series bible: a logline, three characters and a six-ep
        where=AI,
        prompt="For the premise I chose, draft a character sheet for THREE characters: the lead, the opponent and one ally whose loyalty is unclear.\n"
               "Return a table with these columns: name, age, role, want (what they chase on screen), obstacle (what blocks them), flaw (what they must overcome), "
-              "look (hair, clothes, one signature prop, so the character can be recognised in one second), first_line (their first spoken line, 10 words or fewer).\n"
+              "look (hair, clothes and ONE signature detail nobody else in the story has, so the character can be recognised in one second), first_line (their first spoken line, 10 words or fewer).\n"
+              "Under the table, write a VOICE CARD for each character in one line: age, pace, pitch, accent and attitude (for example 'quick, flat Singapore English, never raises her voice'). "
+              "The voice should tell a viewer who is good and who is not.\n"
               "Rules: fictional Singapore names; the lead's flaw must cause at least one setback; the opponent must believe they are right.\n\n"
               "MY PREMISE:\n[paste your logline here]",
        expect="Three rows. Each character wants something a camera can show. Change anything that sounds generic; the 'look' column feeds Lab 4."),
@@ -114,7 +116,8 @@ dict(num=2, goal="Build a series bible: a logline, three characters and a six-ep
        prompt="Build the series arc as a table with exactly six rows, one per episode, and these columns: "
               "episode, title, hook (what we see in the first 3 seconds), turn (the new information that changes what the lead wants), "
               "cliffhanger (the last image or line, ending on an open question), stakes (1 to 5, never lower than the episode before), open_question.\n"
-              "Rules: each episode is 60 to 75 seconds with two locations at most; episode 6 answers the series question and may plant one new question; "
+              "Rules: build every episode on four moves: HOOK (open on the loudest moment), BUILD-UP (an emotional swing every 20 to 30 seconds), ESCALATION (something unexpected raises the cost) and CLIFFHANGER (stop one moment too early, on a face); "
+              "each episode's hook picks up the previous episode's cliffhanger; each episode is 60 to 75 seconds with two locations at most; episode 6 answers the series question and may plant one new question; "
               "no cliffhanger repeats an earlier one; no cliffhanger is a dream or a fake-out; the lead's flaw causes the setback in episode 3 or 4 and is overcome in episode 6.\n\n"
               "LOGLINE:\n[paste]\n\nCHARACTERS:\n[paste your character table]",
        expect="Six rows with stakes that never fall. Copy the logline, characters and arc into data/series-bible-template.csv and save it as outputs/series-bible.csv."),
@@ -127,6 +130,17 @@ dict(num=2, goal="Build a series bible: a logline, three characters and a six-ep
               "MY ARC:\n[paste your six rows]",
        expect="RESULT: ARC OK from the script. Then rewrite the weakest cliffhanger yourself, in your own words.",
        shot=True),
+  dict(title="Check Episode 1 against the five story rules",
+       where=AI + ", or Claude with the micro-drama-story skill",
+       prompt="Check Episode 1 of my series against these five story rules. Return a table: rule, PASS or FAIL, the moment in my episode that proves it, and a fix of 15 words or fewer for any FAIL.\n"
+              "1. Question first: it opens on a moment that makes people ask why, and holds back the answer.\n"
+              "2. Make us care: early on, the lead does something fair and is treated badly for it.\n"
+              "3. The viewer knows more: we see a danger the lead cannot see.\n"
+              "4. Every beat turns: each beat links to the last with 'but' or 'therefore', never 'and then'.\n"
+              "5. Payoff, then reopen: a small win, then a bigger question, then stop.\n"
+              "Do not rewrite my episode. Only judge it.\n\n"
+              "EPISODE 1 ROW AND CHARACTERS:\n[paste]",
+       expect="Five rows. Fix any FAIL yourself in the Episode 1 row; tomorrow's script is written from it. Save the voice cards in outputs/voice-cards.txt for Lab 4."),
  ],
  verify=["The logline names a flawed lead, a goal, a deadline and what is lost.",
          "Each character has a want, an obstacle and a flaw a camera can show.",
@@ -140,17 +154,18 @@ dict(num=2, goal="Build a series bible: a logline, three characters and a six-ep
  challenge="Write the one-paragraph pitch you would send the Ondeh Days owner: premise, why six episodes, and where the product appears without becoming an advertisement.",
 ),
 # ============================================================================================ LAB 3
-dict(num=3, goal="Write Episode 1 as a timed beat sheet, a script of 90 words or fewer and a vertical shot list with a coverage decision for every shot.", code="03", slug="lab-03-script-and-shot-list", label="Lab 3", topic=3, day=1, minutes=35, lo="LO3", icon="pen",
+dict(num=3, goal="Write Episode 1 as a timed beat sheet, a script of 90 words or fewer and a vertical shot list with a coverage decision for every shot.", code="03", slug="lab-03-script-and-shot-list", skills=["micro-drama-story", "higgsfield-storyboard"], label="Lab 3", topic=3, day=1, minutes=35, lo="LO3", icon="pen",
  title="Episode 1: Script and Shot List the Tools Can Shoot", short="Script and shot list", shot="Practical Exam Task 2",
  hook="Sixty seconds, six shots, one question left open.",
  scenario="Episode 1 of The Kueh Heiress must hook in 3 seconds, turn by the half-way mark and cut on a cliffhanger. You will develop the timed beat sheet, "
           "the dialogue and a vertical shot list, and mark every shot as generate, imply or build in the editor, so that tomorrow's generation goes right the first time.",
- tools=AI + " · a spreadsheet",
+ tools=AI + " (Claude can load the micro-drama-story and higgsfield-storyboard skills) · a spreadsheet",
  human="You cut the lines and decide what is generated and what is implied. The assistant drafts and counts.",
  paradigm="Beat, script, shot",
  deliverables=["outputs/beat-sheet.csv: Episode 1 in timed beats",
                "outputs/script-ep1.txt: dialogue and voice-over, 90 words or fewer",
                "outputs/shot-list.csv: 6 to 8 vertical shots with coverage decisions",
+               "outputs/storyboard.csv: the camera angle, move and frame for every shot",
                "Practical Exam Task 2 screenshot: your shot list"],
  prereq=["Lab 2 done: outputs/series-bible.csv exists (or use data/reference-series-bible.csv).",
          "Read data/tool-limits.txt: what AI video does well today and where it breaks."],
@@ -181,7 +196,7 @@ dict(num=3, goal="Write Episode 1 as a timed beat sheet, a script of 90 words or
        prompt="Turn the beat sheet and script into a shot list for 9:16 vertical video. Return a table with these columns: "
               "shot, start_sec, end_sec, framing (ECU, CU, MCU, MS or insert), subject, action (ONE action only), location, sound (dialogue, VO, SFX or music), coverage.\n"
               "Rules: 6 to 8 shots; no shot longer than 10 seconds; shot 1 is 3 seconds or less; one character per shot (a conversation is two singles, never a two-shot); "
-              "faces in the upper two-thirds of the frame; any words the viewer must READ (a notice, a phone screen, a sign, the end card) have coverage = editor, never generate; "
+              "faces in the upper two-thirds of the frame; move the camera closer as the stakes rise and make the LAST shot a CU or ECU on a face; any words the viewer must READ (a notice, a phone screen, a sign, the end card) have coverage = editor, never generate; "
               "for every other shot set coverage to generate, or imply if sound or a reaction can tell it instead.\n\n"
               "BEAT SHEET:\n[paste]\n\nSCRIPT:\n[paste]",
        expect="6 to 8 rows adding up to your episode length. Save the table as outputs/shot-list.csv."),
@@ -195,6 +210,15 @@ dict(num=3, goal="Write Episode 1 as a timed beat sheet, a script of 90 words or
               "MY SHOT LIST:\n[paste]",
        expect="RESULT: SHOT LIST OK. Rewrite any failing shot yourself.",
        shot=True),
+  dict(title="Storyboard the shots: angle, move and the close-up",
+       where=AI + ", or Claude with the higgsfield-storyboard skill",
+       prompt="Turn my shot list into a storyboard table with these columns: shot, camera_angle (eye level, low, high, top-down, over the shoulder, POV or insert), "
+              "camera_move (push-in, pull-back reveal, whip pan, orbit, handheld or locked-off), frame_prompt (one sentence that describes the still frame, naming everyone in it and ending 'and nobody else'), "
+              "line (the exact words spoken in that shot, or none), frame_file (leave empty).\n"
+              "Rules: one camera move per shot; a low angle for whoever holds the power, a high angle for whoever is losing; the tension builds by cutting closer; "
+              "the last shot holds on a face; keep my shot numbers and timings.\n\n"
+              "MY SHOT LIST:\n[paste outputs/shot-list.csv]",
+       expect="One row per shot. Save it as outputs/storyboard.csv. Pictures cost cents and video costs dollars: if your class has Higgsfield credits, the higgsfield-storyboard skill draws a cheap still for each row; otherwise sketch the frames on paper."),
  ],
  verify=["The beat sheet has a hook in 3 seconds or less, a turn near the middle and a cliffhanger at the end.",
          "The script is 90 words or fewer and reads aloud inside the episode length.",
@@ -208,21 +232,22 @@ dict(num=3, goal="Write Episode 1 as a timed beat sheet, a script of 90 words or
  challenge="Sketch a six-frame storyboard on paper: one 9:16 box per shot, stick figures allowed. Mark where the caption sits in each frame.",
 ),
 # ============================================================================================ LAB 4
-dict(num=4, goal="Generate the Episode 1 assets from five-part prompts, keep one character consistent across shots and log each refinement.", code="04", slug="lab-04-generate-assets", label="Lab 4", topic=4, day=2, minutes=35, lo="LO4", icon="wand",
+dict(num=4, goal="Generate the Episode 1 assets from five-part prompts, keep one character consistent across shots and log each refinement.", code="04", slug="lab-04-generate-assets", skills=["higgsfield-reference-sheets", "higgsfield-video", "lahlah-drama"], label="Lab 4", topic=4, day=2, minutes=35, lo="LO4", icon="wand",
  title="Generate the Assets: One Face, Six Shots, Three Voices", short="Generate the assets", shot="Practical Exam Task 3",
  hook="The first result is never the shot. The third prompt usually is.",
  scenario="Your shot list is locked. Now create the prompts that generate Episode 1: a character sheet that keeps Mei Lin's face the same in every shot, "
           "a backplate of the shop, the video shots and the voice lines. You log every prompt and what you changed, until each asset matches the script.",
- tools=HF + " for image, video and voice · a spreadsheet for the Prompt Log",
+ tools=HF + " for image, video and voice (directly, or from Claude with the Higgsfield connector and the higgsfield-reference-sheets and higgsfield-video skills) · LahLah Drama (optional) · a spreadsheet for the Prompt Log",
  human="You judge each result against the shot list and decide what to change. One change per attempt.",
  paradigm="Prompt, judge, refine",
- deliverables=["outputs/assets/: one character sheet, one backplate, 3 or more video shots, 2 or more voice lines",
+ deliverables=["outputs/assets/: one character sheet, one prop sheet, one backplate, 3 or more video shots, 2 or more voice lines",
                "outputs/prompt-log.csv: every prompt, its result and what you changed",
                "The disclosure row filled in for the episode",
                "Practical Exam Task 3 screenshot: your Prompt Log beside one generated shot"],
  prereq=["Lab 3 done: outputs/shot-list.csv exists (or use data/reference-shot-list.csv).",
          "Sign in to Higgsfield. Your trainer tells you which plan or class credits to use.",
-         "Read data/disclosure-checklist.txt (1 minute)."],
+         "Read data/disclosure-checklist.txt (1 minute).",
+         "Optional: in Claude, Settings → Connectors → add Higgsfield, then install the skills in this folder's skills/ subfolder."],
  flow=[("user", "Character sheet", "Generate Mei Lin once; reuse that image in every shot.", "ai"),
        ("image", "Backplate", "Generate the empty shop at night as a still.", "ai"),
        ("video", "Video shots", "Image-to-video, 9:16, one action per shot.", "ai"),
@@ -230,18 +255,27 @@ dict(num=4, goal="Generate the Episode 1 assets from five-part prompts, keep one
        ("chat", "Voice", "Generate the lines; keep one voice per character.", "ai")],
  steps=[
   dict(title="Generate the character sheet for your lead",
-       where=HF + " → Image",
-       prompt="Character reference sheet, vertical 9:16. One woman, 27, Singaporean Chinese, shoulder-length black hair tied in a low ponytail, "
-              "pale blue office shirt with sleeves rolled to the elbow, thin silver watch on the left wrist, tired but determined expression. "
-              "Three views on a plain warm-grey background: front, three-quarter and profile, head and shoulders, same outfit in all three. "
-              "Soft even studio light, natural skin texture, photorealistic, 50mm lens look. No text, no logo, no watermark.",
-       expect="One image with three matching views of the same face. Save it as outputs/assets/char-mei-lin.png and use it as the reference image for every shot of her."),
+       where=HF + " → Image (GPT Image, 16:9), or Claude with the higgsfield-reference-sheets skill",
+       prompt="Character reference sheet, landscape 16:9, three panels side by side on a plain mid-grey background. One fictional woman, 27, Singaporean Chinese, "
+              "shoulder-length black hair tied in a low ponytail, pale blue office shirt with sleeves rolled to the elbow, dark trousers, flat black shoes, thin silver watch on the left wrist.\n"
+              "Panel 1: full body from the FRONT, cropped at the neck, with NO head and no face visible.\n"
+              "Panel 2: full body from the BACK, same outfit, the low ponytail visible.\n"
+              "Panel 3: a close-up of her FACE, tired but determined, natural skin texture.\n"
+              "Exactly one face on the whole sheet, in panel 3. Soft even studio light, photorealistic, 50mm lens look. No text, no logo, no watermark.",
+       expect="One sheet, three panels, one face. Save it as outputs/assets/MeiLinSheet.png and attach it to every shot she is in. If a face appears in panel 1, generate again with 'NO head' repeated."),
+  dict(title="Generate the prop sheet for the tin",
+       where=HF + " → Image (16:9)",
+       prompt="Prop reference sheet, landscape 16:9, plain mid-grey background, six views of ONE dented vintage biscuit tin with faded floral print: "
+              "1 closed, front; 2 closed, three-quarter; 3 lid off, seen from above, a row of handwritten recipe cards with one empty gap; "
+              "4 close-up of the gap between the cards; 5 the tin's paper lining peeled back; 6 half a recipe card, torn, lying beside the tin. "
+              "Same tin, same dents, same print in every view. Soft even light, photorealistic. No readable handwriting, no text, no logo.",
+       expect="Six views of the same tin. Save it as outputs/assets/TinSheet.png. If it shows up twice, it gets a sheet."),
   dict(title="Generate the shop backplate",
        where=HF + " → Image",
-       prompt="Empty interior of a small heritage kueh shop in a Singapore shophouse at night, vertical 9:16. Glass display counter on the left with bamboo steamer baskets, "
+       prompt="Empty interior of a small heritage kueh shop in a Singapore shophouse at night, vertical 9:16, seen in a three-quarter view from the doorway so the counter, the floor and the back shelves all show. Glass display counter on the left with bamboo steamer baskets, "
               "green-and-white mosaic floor tiles, wooden shelves with glass jars, one warm tungsten bulb above the counter, blue streetlight through the shutter slats. "
               "No people. Static camera at chest height, shallow depth of field. Photorealistic, muted warm palette with teal shadows. No readable signs, no text.",
-       expect="A still you could stand a character in. Save it as outputs/assets/bg-shop-night.png. Reuse it so the shop looks the same in every shot."),
+       expect="An empty room you could stand a character in. Save it as outputs/assets/ShopNight.png. People come from their own sheets; reuse this so the shop looks the same in every shot."),
   dict(title="Generate Shot 1, the hook",
        where=HF + " → Video (image-to-video, 9:16, 5 seconds)",
        prompt="SHOT TYPE: extreme close-up, static camera, vertical 9:16.\n"
@@ -265,16 +299,18 @@ dict(num=4, goal="Generate the Episode 1 assets from five-part prompts, keep one
        expect="Two or three logged versions of Shot 1, each with one change and its effect. The accepted version is marked 'yes' in the log.",
        shot=True),
   dict(title="Generate the character shots with the reference image",
-       where=HF + " → Video (attach outputs/assets/char-mei-lin.png as the reference or start image)",
-       prompt="SHOT TYPE: medium close-up, slow push-in, vertical 9:16, face in the upper third of the frame.\n"
-              "SUBJECT: the same woman as the reference image: low ponytail, pale blue office shirt with rolled sleeves, thin silver watch.\n"
-              "ACTION: she looks down at the tin, then up towards the door, breathing out once.\n"
-              "LOCATION: the heritage kueh shop at night from the backplate: glass counter, mosaic floor, one warm bulb.\n"
-              "LIGHTING: warm key light from above right, teal fill from the street.\n"
-              "STYLE: photorealistic drama, shallow depth of field, 35mm film grain.\n"
-              "AUDIO: room tone only, no speech, no music.\n"
+       where=HF + " → Video (attach ShopNight, MeiLinSheet and TinSheet as references, in that order)",
+       prompt="REFERENCES: Image 1 ShopNight, Image 2 MeiLinSheet, Image 3 TinSheet.\n"
+              "SHOT TYPE: close-up, slow push-in, vertical 9:16, face in the upper third of the frame.\n"
+              "SUBJECT: the same woman as Image 2: low ponytail, pale blue office shirt with rolled sleeves, thin silver watch.\n"
+              "ACTION: she looks down at the tin from Image 3, then up towards the door, breathing out once.\n"
+              "LIGHTING: warm tungsten key from above right, teal fill from the street, the shop from Image 1.\n"
+              "STYLE: photorealistic drama, shallow depth of field, 35mm film grain, the same film look as every shot.\n"
+              "CAST: Mei Lin, and nobody else.\n"
+              "DIALOGUE: 'I can fix this.' Spoken in English exactly as written, quietly; the line ends two seconds before the clip ends.\n"
+              "VOICE: quick, flat Singapore English, holding back tears.\n"
               "AVOID: a second person, a change of outfit or hairstyle, text on screen, looking into the lens.",
-       expect="The same face, hair, shirt and watch as the character sheet. Generate your remaining 'generate' shots the same way, one action each, and log them."),
+       expect="The same face, hair, shirt and watch as the character sheet. Generate your remaining 'generate' shots the same way, one action each, and log them. With Claude and the Higgsfield connector, the higgsfield-video skill writes these prompts from your shot list, shows the price and waits for your yes."),
   dict(title="Generate the voice lines",
        where=HF + " → Audio (text to speech)",
        prompt="[Ah Ma, voice note. Elderly woman, warm, slightly breathless, Singapore English, slow.]\n"
@@ -290,7 +326,7 @@ dict(num=4, goal="Generate the Episode 1 assets from five-part prompts, keep one
          "The disclosure row says which assets are AI-generated and which label you will switch on."],
  check="prompt_log_check.py prints RESULT: PROMPT LOG OK. Take the Practical Exam Task 3 screenshot now: your Prompt Log beside one generated shot.",
  check_cmd="python3 scripts/prompt_log_check.py outputs/prompt-log.csv",
- trouble=[("Her face changes between shots", "Attach the character sheet to every shot and repeat the same four identity words (ponytail, blue shirt, rolled sleeves, silver watch). Never describe her differently."),
+ trouble=[("Her face changes between shots", "Attach the character sheet to every shot and repeat the same four identity words (ponytail, blue shirt, rolled sleeves, silver watch). Check the sheet has only ONE face: the front panel must have no head."),
           ("The clip shows garbled writing", "Do not ask for writing. Add 'no readable text' and build the words in CapCut."),
           ("Two actions blur into one", "One action per shot. Split 'opens the tin and gasps' into two shots."),
           ("A generation is queued for minutes", "Queue the next shot while you wait, and write the log entry for the last one."),
@@ -298,12 +334,12 @@ dict(num=4, goal="Generate the Episode 1 assets from five-part prompts, keep one
  challenge="Generate the same shot in a second style (for example, anime or soft watercolour). Which style hides AI flaws better, and which fits Ondeh Days?",
 ),
 # ============================================================================================ LAB 5
-dict(num=5, goal="Assemble, tighten, match, mix, caption and export Episode 1 as a 60-second vertical episode.", code="05", slug="lab-05-edit-episode-1", label="Lab 5", topic=5, day=2, minutes=35, lo="LO5", icon="film",
+dict(num=5, goal="Assemble, tighten, match, mix, caption and export Episode 1 as a 60-second vertical episode.", code="05", slug="lab-05-edit-episode-1", skills=["micro-drama-edit", "lahlah-drama"], label="Lab 5", topic=5, day=2, minutes=35, lo="LO5", icon="film",
  title="Edit Episode 1: Cut for the Thumb", short="Edit Episode 1", shot="Practical Exam Task 4",
  hook="Six separate clips become one episode when the cuts, the sound and the look agree.",
  scenario="You have the clips, the stills and the voices. Assemble them into a vertical episode that holds a viewer to the last frame: "
           "cut to the beat sheet, hide the joins between separately generated shots, mix dialogue over music, add captions inside the safe zone and export.",
- tools=CC + " (9:16 project) · headphones",
+ tools=CC + " (9:16 project), or LahLah Video, or Claude with the micro-drama-edit skill · headphones",
  human="You choose every cut point. Auto captions and auto beat tools propose; you correct.",
  paradigm="Assemble, tighten, finish",
  deliverables=["outputs/kueh-heiress-ep1.mp4: 9:16, 1080x1920, 55 to 65 seconds",
@@ -318,8 +354,10 @@ dict(num=5, goal="Assemble, tighten, match, mix, caption and export Episode 1 as
        ("megaphone", "Sound", "Dialogue first, then room tone, effects and music.", "you"),
        ("chat", "Caption and export", "Auto captions, corrected by you; export 1080x1920.", "ai")],
  steps=[
-  dict(title="Assemble the rough cut",
-       body="In CapCut: New project → Ratio 9:16. Import everything in outputs/assets/. Drop the shots on the timeline in shot-list order, stills included "
+  dict(title="Choose your route, then assemble the rough cut",
+       body="Three routes lead to the same episode. CapCut by hand is the default. LahLah Video: ask Claude (micro-drama-edit skill) for lahlah-edit.json, then File → Open edit… and every shot lands in order. "
+            "All in Claude: Claude assembles a rough cut with Higgsfield's editing workflow or ffmpeg. Whichever you choose, finish on a timeline you can screenshot. "
+            "In CapCut: New project → Ratio 9:16. Import everything in outputs/assets/. Drop the shots on the timeline in shot-list order, stills included "
             "(set each still to its planned length and add a slow scale from 100% to 108% so it is never frozen). Do not trim yet. Play it once.",
        expect="A timeline of 6 to 8 clips in story order, probably 15 to 25 seconds too long."),
   dict(title="Tighten to the beat sheet",
@@ -336,6 +374,16 @@ dict(num=5, goal="Assemble, tighten, match, mix, caption and export Episode 1 as
        body="Place the voice lines under their shots. Add room tone under the whole episode so silence never drops to nothing. Add two or three sound effects on actions "
             "(lid, door, phone buzz). Add music last and keep it under the voices: dialogue peaks near -6 dB, music 12 to 18 dB below it. End the last line on the cut to black.",
        expect="With eyes closed you can follow the story. No line is drowned by music."),
+  dict(title="Finish it like a series: freeze, flash and name cards",
+       body="Add the three finishing touches that tell the viewer this is a serial. 1) Freeze the last frame on Mei Lin's face for 1 to 2 seconds and drain the colour to black and white. "
+            "2) Put each character's name on screen the first time we meet them (two words, top of the lower third), never again. "
+            "3) If your episode has a flashback, mark it with a white flash in and out and a soft, dreamy look between. Drop the music one beat before the voice note's last line.",
+       where=AI + ", or Claude with the micro-drama-edit skill",
+       prompt="I am editing a 60-second vertical micro drama episode. From my edit decision list below, tell me exactly where to put: "
+              "(1) the freeze-frame and black-and-white on the last shot, with its start time and length; (2) a name card for each character at their first appearance, with the time and the two words; "
+              "(3) the beat where the music drops before the final line. Return a table: effect, start_sec, end_sec, clip, how to do it in CapCut. Do not add any other effects.\n\n"
+              "MY EDIT DECISION LIST:\n[paste outputs/edit-decision-list.csv]",
+       expect="A short table of three or four effects with times. Apply them, then play the last five seconds: time should stop on the question."),
   dict(title="Caption, title and export",
        where=CC + " → Text → Auto captions",
        body="Run Auto captions, then correct every name and every Singlish word by hand. Keep captions to two lines, large, high contrast, inside the safe zone "
@@ -356,20 +404,22 @@ dict(num=5, goal="Assemble, tighten, match, mix, caption and export Episode 1 as
           ("A still looks frozen", "Add a slow scale or a slow pan, and lay room tone under it."),
           ("Two shots have different colour", "Copy the adjustment from one clip and paste it on the other, then lower saturation on both."),
           ("Auto captions spell 'ondeh' wrongly", "Edit the caption text by hand. Names and Singlish always need a human."),
-          ("CapCut is not installed", "Use CapCut on the web (capcut.com) with the same steps, or pair with a neighbour.")],
+          ("CapCut is not installed", "Use LahLah Video (free, Mac and Windows) or CapCut on the web (capcut.com) with the same steps, or pair with a neighbour."),
+          ("The freeze-frame looks like a glitch", "Hold it at least one full second, drain the colour and let the last line of audio finish over it.")],
  challenge="Make a second export that is 10 seconds shorter. Screen both to a neighbour without telling them which is which. Which one did they finish?",
 ),
 # ============================================================================================ LAB 6
-dict(num=6, goal="Write the publishing pack for Episode 1, read three retention curves and decide three changes for Episode 4.", code="06", slug="lab-06-publish-and-analyse", label="Lab 6", topic=6, day=2, minutes=30, lo="LO6", icon="chart",
+dict(num=6, goal="Write the publishing pack for Episode 1, read three retention curves and decide three changes for Episode 4.", code="06", slug="lab-06-publish-and-analyse", skills=["micro-drama-cover-trailer", "micro-drama-publish"], label="Lab 6", topic=6, day=2, minutes=30, lo="LO6", icon="chart",
  title="Publish and Analyse: Let the Curve Rewrite Episode 4", short="Publish and analyse",
  hook="A retention curve is not a grade. It is a note on your script, timed to the second.",
  scenario="Episodes 1 to 3 of The Kueh Heiress have been live for a week. Write the publishing pack for Episode 1, then read the analytics for all three episodes: "
           "find the second where viewers left, match it to the beat sheet, and determine one structural, one scripting and one editing change for Episode 4.",
- tools="A spreadsheet · " + AI,
+ tools="A spreadsheet · " + AI + " (Claude can load the micro-drama-cover-trailer and micro-drama-publish skills)",
  human="You decide the three changes. The assistant only helps you read the table.",
  paradigm="Read, match, decide",
  deliverables=["outputs/publishing-pack.csv: title, caption, hashtags, cover frame, AI label, post time",
-               "outputs/change-plan.csv: three findings, each with evidence, cause and a change for Episode 4"],
+               "outputs/change-plan.csv: three findings, each with evidence, cause and a change for Episode 4",
+               "outputs/cover-prompts.txt, outputs/trailer-script.csv and outputs/money-plan.csv: the covers, the trailer and the free-to-paid plan"],
  prereq=["Open data/analytics-ep1-3.csv, data/analytics-summary.csv and data/beat-sheets-ep1-3.csv.",
          "Read data/metric-definitions.txt (1 minute)."],
  flow=[("megaphone", "Publishing pack", "Title, caption, cover frame, AI label, post time.", "you"),
@@ -406,6 +456,21 @@ dict(num=6, goal="Write the publishing pack for Episode 1, read three retention 
             "Save it as outputs/change-plan.csv.",
        cmd="python3 scripts/change_plan_check.py outputs/change-plan.csv",
        expect="RESULT: CHANGE PLAN OK. One structural, one scripting and one editing change, each tied to a number."),
+  dict(title="Design the covers",
+       where=AI + ", or Claude with the micro-drama-cover-trailer skill",
+       prompt="Write image prompts for the covers of my vertical micro drama, The Kueh Heiress. Return FOUR prompts:\n"
+              "1. A portrait cover for a drama-app grid (about 3:4). 2. A 9:16 cover for Shorts, Reels and TikTok. 3. The 9:16 cover with ONLY the title. 4. The 9:16 cover with NO title (the trailer ends on it).\n"
+              "Rules: show the loudest moment of Episode 1 (a face mid-reaction, the tin, the flame), not a group photo; the title 'THE KUEH HEIRESS' lettered large, high contrast, readable at thumbnail size; "
+              "say which character sheets to attach; fictional people only, no real brands, no logos.\n\n"
+              "EPISODE 1 BEAT SHEET:\n[paste outputs/beat-sheet.csv]",
+       expect="Four prompts. Save them in outputs/cover-prompts.txt. With Higgsfield credits, generate the portrait cover with MeiLinSheet and TinSheet attached."),
+  dict(title="Write the trailer script and the money plan",
+       where=AI + ", or Claude with the micro-drama-cover-trailer and micro-drama-publish skills",
+       prompt="Write a one-minute trailer script for The Kueh Heiress as a table: line_no, narrator_line (10 short lines that tell the story up to the twist, never the ending), "
+              "real_line (a line from the episode that plays after the narrator stops, or none), shot_under_it. End with a white flash into the no-title cover as a 5-second motion poster and the line 'Watch the series.'\n"
+              "Then write a money plan table with rows TikTok, YouTube Shorts, a drama app and Ondeh Days, and columns free (which episodes), paid (which episodes or what), rule (the platform rule to check first).\n\n"
+              "SERIES ARC:\n[paste the six rows of outputs/series-bible.csv]",
+       expect="A trailer of about ten narrator lines and a four-row money plan. Save them as outputs/trailer-script.csv and outputs/money-plan.csv. Check each platform's current terms before you rely on a row."),
  ],
  verify=["The publishing pack has a title that states the hook, a cover frame choice and the AI label switched on.",
          "You can state the swipe-away rate, completion rate and engagement rate of each episode.",

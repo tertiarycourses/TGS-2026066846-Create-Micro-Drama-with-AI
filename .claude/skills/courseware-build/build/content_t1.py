@@ -12,7 +12,7 @@ A = [
       nums=[("$11B", "global microdrama revenue in 2025", "Omdia expects $14 billion by the end of 2026, with $3 billion from markets outside China."),
             ("1–3 min", "per episode", "Omdia: typically one to two minutes, for vertical, mobile-first viewing. IMDA's programme: one to three minutes."),
             ("50–100", "episodes per project", "What the IMDA-TikTok Microdrama Programme equips participants to develop, each one to three minutes long."),
-            ("20", "accredited companies", "Benefit in the programme's first run, across a live-action track and an AI-enabled animation track.")],
+            ("2", "production tracks", "Live-action, and AI-enabled animation. The programme supports Singapore media professionals.")],
       src="Omdia at Content Americas, reported by Variety, 20 Jan 2026 · IMDA press release, IMDA-TikTok Microdrama Programme, 1 Oct 2026",
       x="Micro drama is a scripted series told in very short vertical episodes. Omdia put its global revenue at 11 billion US dollars in 2025 and expects 14 billion by the end of 2026. "
         "In Singapore, IMDA and TikTok launched a Microdrama Programme on 1 October 2026 with a live-action track and an AI-enabled animation track. "
@@ -31,7 +31,7 @@ A = [
         "Micro drama borrows the serial story from television and the screen and length from short-form video. Each episode is a full unit with its own hook and ending, "
         "and each ending is a reason to watch the next."),
  dict(k="cards", t="Where You Meet Micro Drama Today", s="Four places the same format shows up, each with a different reason to exist.", cols=4,
-      items=[("Dedicated drama apps", "ReelShort and DramaBox release series in one-to-two-minute episodes. The first episodes are free; the rest are unlocked.", "phone"),
+      items=[("Dedicated drama apps", "ReelShort and DramaBox release series in one-to-two-minute episodes. The first episodes are free; the rest cost coins or a subscription.", "phone"),
              ("Social feeds", "TikTok, Instagram Reels and YouTube Shorts carry serial dramas beside every other vertical video. The feed decides who sees episode 1.", "play"),
              ("Brand series", "A shop, a product or a place becomes the setting of a story. The Kueh Heiress, this course's series, is one of these.", "store"),
              ("AI-made series", "Generated video, voices and stills replace the crew. IMDA's programme names an AI-enabled animation track for exactly this.", "wand")],
@@ -52,11 +52,11 @@ A = [
  dict(k="cards", t="Length, Count and Cadence: Three Numbers You Set Before You Write",
       s="A series is a promise about how much, how many and how often. Decide all three first.", cols=3,
       items=[("How long is an episode?", "One to three minutes is the working range. Shorter suits a brand series and a first project: The Kueh Heiress runs 60 to 75 seconds.", "clock"),
-             ("How many episodes?", "Platform originals run 50 to 100 episodes. A brand mini-series runs 5 to 10. Fewer episodes need a tighter premise, not a thinner one.", "layers"),
+             ("How many episodes?", "The IMDA-TikTok programme plans 50 to 100 episodes per project; a brand series can be far shorter. Fewer episodes need a tighter premise, not a thinner one.", "layers"),
              ("How often do they drop?", "Daily at a fixed time builds a habit. All at once invites a binge and loses the wait. Choose one and print it on every end card.", "calendar")],
       tip="The Kueh Heiress: six episodes of 60 to 75 seconds, daily at 8.00 pm. You will write these numbers into your Format Sheet in Lab 1.",
-      x="Before writing, fix three numbers. Episode length: one to three minutes is the working range. Episode count: platform originals run to a hundred episodes, a brand "
-        "mini-series five to ten. Release cadence: a daily drop at a fixed time builds a habit, while releasing everything at once removes the wait that a cliffhanger depends on."),
+      x="Before writing, fix three numbers. Episode length: one to three minutes is the working range. Episode count: the IMDA-TikTok programme plans 50 to 100 episodes per "
+        "project, and a brand series can be far shorter. Release cadence: a daily drop at a fixed time builds a habit, while releasing everything at once removes the wait that a cliffhanger depends on."),
 ]
 
 DISCUSS = dict(k="compare", t="Two Openers. Which One Keeps Your Thumb Still?", s="Discuss in pairs for five minutes, then vote. Name the second you decided.",
@@ -152,3 +152,42 @@ DEBRIEF = dict(k="cards", t="Lab 1 Debrief: Keep One Convention, Break One", s="
              ("Which convention will you keep?", "Choose the one your series cannot work without.", "check"),
              ("Which will you break on purpose?", "Say what you gain by breaking it and what you risk.", "bolt")],
       x="Discussion. Share the second your chosen episode hooked you, the convention you will keep and the one you will break on purpose, with the reason.")
+
+# ====================================================================== v2.0 additions (28 Nov 2026; figures checked in courseware/reference/sources-v2.md)
+def _after(lst, title, *specs):
+    i = next(n for n, sp in enumerate(lst) if sp["t"] == title)
+    lst[i + 1:i + 1] = list(specs)
+
+POLL = ("Where Did You Last Watch a Vertical Drama Episode?",
+        ["In a drama app such as ReelShort or DramaBox", "In my TikTok or Reels feed", "On YouTube Shorts", "Never. That is why I am here"],
+        "Take a show of hands. Whatever the room answers, the point is the same: the format lives on the phone, and the first episode is free everywhere.")
+
+QUOTE = ("AI-generated actors, probably not, but AI-generated roles will.",
+         "Sophia Xing, founder of the AI drama studio Plot Party, 2026",
+         "VP Land, 4 Aug 2026. Her answer to whether viewers will become fans of AI performers.")
+
+_after(A, "An $11 Billion Habit, One Minute at a Time",
+ dict(k="bignum", t="Making One Is Easy. Making One People Finish Is Rare.",
+      s="The phone has moved attention to the one-minute episode, and AI has flooded the shelf.",
+      nums=[("35.7", "minutes a day in ReelShort", "US users in 2025, against 24.8 minutes for Netflix mobile users (Sensor Tower data, Adjust report)."),
+            ("221,900", "AI short and manhua dramas on Douyin", "Released in the first half of 2026 alone (DataEye, reported by 36Kr)."),
+            ("0.48%", "passed 100 million views", "1,055 of them. The rest were competent pictures with no reason to watch the next episode.")],
+      src="Adjust with Sensor Tower data, PPC Land, 23 Jun 2026; DataEye data, 36Kr, 2026",
+      x="Two numbers frame the course. In the United States, ReelShort users spent 35.7 minutes a day in the app in 2025, more than Netflix's mobile users at 24.8 minutes. "
+        "And in the first half of 2026, 221,900 AI short dramas and manhua dramas were released on Douyin, of which 1,055, or 0.48%, passed 100 million views. Making a drama is now easy. "
+        "Making one that people finish, and come back to, is the skill this course teaches."))
+
+QUIZ = [
+ ("A viewer meets your episode in the feed. When do they decide to stay or swipe?",
+  ["After the first full minute", "Within about the first three seconds", "When the title card ends", "At the cliffhanger"], 1,
+  "Retention falls hardest at the start. Open on a hook image in the first frame: no logo, no recap, no title card."),
+ ("How many episodes is each project in the IMDA-TikTok Microdrama Programme built to run?",
+  ["One or two", "About 5", "50 to 100, each one to three minutes", "Over 500"], 2,
+  "The programme equips participants to develop 50 to 100 episodes of one to three minutes each. A brand series, like the six episodes of The Kueh Heiress, can be far shorter."),
+ ("Which frame size do you deliver for a vertical episode?",
+  ["1920 x 1080, 16:9", "1080 x 1920, 9:16", "1080 x 1080, 1:1", "1280 x 720, 16:9"], 1,
+  "Vertical episodes are 9:16 at 1080 x 1920. Every prompt, project and export in this course uses that frame."),
+]
+
+# v2.0 recap poll (house rule, v59 reference deck): a live survey question replaces the clickable MCQ; QUIZ stays as the trainer's recap notes and the LG self-check
+RECAP = ('Which Format Rule Will Be Hardest to Keep in Your Series?', ['A hook in the first 3 seconds', 'Faces high, captions in the safe zone', '60 to 75 seconds, no longer', 'One episode a day at a fixed time'])

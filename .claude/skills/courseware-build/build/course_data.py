@@ -14,8 +14,8 @@ TITLE        = "Create Micro Drama with AI"
 SHORT_TITLE  = "Create Micro Drama with AI"          # used in output filenames
 COURSE_CODE  = "TGS-2026066846"
 COURSE_TYPE  = "CASL"                                 # TGS- code: built to the WSQ house standard, no SoA, LO-mapped
-VERSION      = "v1.0"
-VERSION_DATE = "20 November 2026"
+VERSION      = "v2.0"
+VERSION_DATE = "28 November 2026"
 ORG          = "Tertiary Infotech Academy Pte Ltd"
 UEN          = "UEN: 201200696W"
 TRAINER      = "Dr. Alfred Ang"
@@ -46,36 +46,42 @@ LO_ASSESSED = ["Written Exam", "Practical Exam", "Practical Exam", "Practical Ex
 # ------------------------------------------------------------------ topics (CP Section 3B: one topic per LO, 140 minutes each)
 TOPICS = [
  dict(num=1, day=1, lo="LO1", title="The Micro Drama Format", short="The format", icon="phone",
+      pitch="Eleven billion dollars of one-minute stories. Learn the rules of the format before you break one.",
       items=["What micro drama is and how it differs from short-form content and traditional drama",
              "Episode length, series structure and release cadence",
              "Vertical framing and how it changes composition",
              "Audience viewing behaviour: the first three seconds, retention and drop-off",
              "Platform conventions, subtitling norms and discovery mechanics"]),
  dict(num=2, day=1, lo="LO2", title="Narrative Structure and Character", short="Story and character", icon="book",
+      pitch="Hook, build-up, escalation, cliffhanger: the four moves that make a stranger press 'next episode'.",
       items=["Conceptualising a premise that sustains a series",
              "Story arc across a series and within a single episode",
              "Character design: want, obstacle and flaw in very little screen time",
              "Conflict, stakes and escalation across episodes",
              "Constructing the hook, the turn and the cliffhanger"]),
  dict(num=3, day=1, lo="LO3", title="Scripting and Shot Planning", short="Script and shots", icon="pen",
+      pitch="Pictures cost cents, video costs dollars. Plan every angle and close-up on paper first.",
       items=["Writing dialogue that carries story at speed",
              "Episode beat sheets and scene breakdowns",
              "Shot lists and storyboards for vertical framing",
              "Planning coverage: what must be generated and what can be implied",
              "Writing to what AI tools can and cannot produce"]),
  dict(num=4, day=2, lo="LO4", title="Generating Assets with AI", short="AI assets", icon="wand",
+      pitch="One face, every shot. Character sheets, props and places first, then the clips.",
       items=["Prompting for video: shot type, subject, action, lighting and style",
              "Prompting for images, backplates and character consistency across shots",
              "Generating voice, dialogue and sound with AI tools",
              "Refining prompts until an asset matches the script",
              "Rights, likeness and disclosure considerations for AI-generated content"]),
  dict(num=5, day=2, lo="LO5", title="Immersive Editing for Vertical Episodes", short="Immersive editing", icon="film",
+      pitch="Six clips become one episode when the cuts, the sound and the look agree.",
       items=["Assembly editing: building the episode from generated assets",
              "Pace, rhythm and cutting to sustain retention",
              "Continuity across shots generated separately",
              "Sound design, music and dialogue mixing",
              "Colour, effects and titling for a coherent vertical look"]),
  dict(num=6, day=2, lo="LO6", title="Publishing and Performance Analysis", short="Publish and analyse", icon="chart",
+      pitch="Covers that win the tap, a trailer that sells the series, and the numbers that rewrite Episode 4.",
       items=["Export settings and platform delivery requirements",
              "Titles, thumbnails, captions and hooks",
              "Retention curves, completion rate and engagement metrics",
@@ -113,35 +119,35 @@ _ROWS = {
      "The trainer fills in a Format Sheet for The Kueh Heiress: episode length, count, cadence, safe zones and caption rules",
      "Lab 1: Format teardown. Tear down one episode and complete the Format Sheet for The Kueh Heiress",
      "Lab 1 debrief: which convention surprised you, and which will you break on purpose?"],
- 2: ["Conceptualising a premise that sustains a series; story arc across a series and within a single episode",
+ 2: ["Conceptualising a premise that sustains a series: winning tropes and the four-part logline; story arc across a series and within a single episode; the four-part spine: hook, build-up, escalation, cliffhanger",
      "Would this premise survive six episodes? Class stress-tests three loglines",
      "The trainer turns the Ondeh Days brief into a logline, a character sheet (want, obstacle, flaw) and a six-episode arc with an AI writing partner",
-     "Conflict, stakes and escalation across episodes; constructing the hook, the turn and the cliffhanger",
+     "Conflict, stakes and escalation across episodes; constructing the hook, the turn and the cliffhanger; the five story rules; every cliffhanger is the next hook; character signature details and voice cards",
      "The trainer rewrites one weak cliffhanger three ways and checks the arc with arc_check.py",
      "Lab 2: Series bible. Build the logline, characters and six-episode arc for The Kueh Heiress (PP Task 1 evidence)",
      "Lab 2 debrief: peer critique of two series bibles. Where does the cliffhanger frustrate instead of pull?"],
  3: ["Writing dialogue that carries story at speed; episode beat sheets and scene breakdowns",
      "Read-aloud test: which line can go? Class cuts an 85-word scene to 45 words",
      "The trainer turns the Episode 1 arc row into a timed beat sheet and a vertical shot list, marking each shot generate or imply",
-     "Shot lists and storyboards for vertical framing; planning coverage; writing to what AI tools can and cannot produce",
+     "Shot lists and storyboards for vertical framing: shot sizes, close-ups on the face for tension, camera angles and moves; planning coverage; writing to what AI tools can and cannot produce",
      "The trainer rewrites two shots the tools cannot produce into shots they can, then runs shot_check.py",
      "Lab 3: Script and shot list. Write the Episode 1 script and shot list (PP Task 2 evidence)",
      "Lab 3 debrief and Day 1 recap: swap shot lists and mark any shot your partner cannot generate"],
- 4: ["Review of Day 1. Prompting for video: shot type, subject, action, lighting and style; prompting for images, backplates and character consistency across shots",
+ 4: ["Review of Day 1. Prompting for video: shot type, subject, action, lighting and style; character, prop and location reference sheets (front without the head, back, face close-up) for consistency across shots",
      "Where does AI video break the illusion? Class ranks four flaws by what a viewer will forgive",
      "The trainer generates the Mei Lin character sheet and Shot 1 on Higgsfield: the first unusable result, then three refinements logged in the Prompt Log",
-     "Generating voice, dialogue and sound; refining prompts until an asset matches the script; rights, likeness and disclosure",
+     "Generating voice, dialogue and sound; cinematic prompting and the Claude-plus-Higgsfield workflow; refining prompts until an asset matches the script; rights, likeness and disclosure",
      "The trainer generates one voice line and a room tone, and fills in the disclosure row for the episode",
      "Lab 4: Generate the assets. Character sheet, backplate, video shots and voice for Episode 1, with a Prompt Log (PP Task 3 evidence)",
      "Lab 4 debrief: show your worst first result and the change that fixed it"],
  5: ["Assembly editing: building the episode from generated assets; pace, rhythm and cutting to sustain retention",
      "Same shots, two cuts: which one holds you? Class compares a slow cut and a tight cut",
      "The trainer assembles Episode 1 in CapCut on a 9:16 timeline: rough cut, trim to the beat sheet, fix one continuity break",
-     "Continuity across shots generated separately; sound design, music and dialogue mixing; colour, effects and titling",
+     "Continuity across shots generated separately; sound design, music and dialogue mixing; colour, cinematic effects (freeze-frame cliffhanger, flashback flash, name cards) and titling; editing in CapCut, LahLah Video or entirely in Claude",
      "The trainer adds captions inside the safe zone, balances dialogue against music and exports the episode",
      "Lab 5: Edit Episode 1. Assemble, pace, fix continuity, mix sound, caption and export a vertical episode (PP Task 4 evidence)",
      "Lab 5 debrief: screening and peer critique of two rough cuts"],
- 6: ["Export settings and platform delivery requirements; titles, thumbnails, captions and hooks; retention curves, completion rate and engagement metrics",
+ 6: ["Export settings and platform delivery requirements; titles, covers and trailers, captions and hooks; free-teaser and paid-episode monetisation; retention curves, completion rate and engagement metrics",
      "What does this retention curve say about structure? Class reads two curves",
      "The trainer reads the Episode 1 to 3 analytics pack with retention_report.py and marks each drop on the beat sheet",
      "Reading where an audience dropped off and why; determining what to change in the next episode or series",
@@ -231,5 +237,20 @@ SOURCES = {
  "yt_shorts": ("YouTube Help: Upload YouTube Shorts", "https://support.google.com/youtube/answer/12779649"),
  "yt_ai": ("YouTube Help: Disclosing use of GenAI content", "https://support.google.com/youtube/answer/14328491"),
  "tiktok_ai": ("TikTok Support: AI-generated content", "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content"),
+ "adjust": ("Adjust mobile app trends report with Sensor Tower data, reported by PPC Land, 23 Jun 2026",
+            "https://ppc.land/reelshort-beats-netflix-daily-time-with-short-drama-installs-up-913-in-latam/"),
+ "dataeye": ("DataEye data reported by 36Kr, 2026", "https://eu.36kr.com/en/p/4033847265548165"),
+ "vpland": ("VP Land, 'Plot Party's Sophia Xing breaks down the AI workflows reshaping the $20B microdrama industry', 4 Aug 2026",
+            "https://www.vp-land.com/stories/plot-partys-sophia-xing-breaks-down-the-ai-workflows-reshaping-the-20b-microdrama-industry"),
+ "crocs": ("The Wall Street Journal, citing Crocs; Forbes, 24 Nov 2026", "https://www.forbes.com/"),
+ "tiktok_series": ("TikTok Series announcement and coverage (Mashable, Search Engine Journal), 2023; check current terms", "https://newsroom.tiktok.com/"),
+ "yt_ypp": ("YouTube Help: YouTube Partner Program overview and eligibility", "https://support.google.com/youtube/answer/72851"),
+ "higgsfield_mcp": ("Higgsfield MCP connector (https://mcp.higgsfield.ai/mcp) and Short Drama Studio, checked 28 Nov 2026", "https://higgsfield.ai/short-drama"),
  "higgsfield": ("Higgsfield model catalogue (higgsfield.ai), checked 20 Nov 2026", "https://higgsfield.ai/"),
 }
+
+# ------------------------------------------------------------------ live polls (alfredang.github.io/livepoll, Firebase livepoll-app). Created by
+# courseware/.claude/scripts/livepoll_rooms.py from content_tN.POLL / RECAP word for word; --reset before every class.
+LIVEPOLL_URL = "https://alfredang.github.io/livepoll/"
+LIVE_POLLS = {1: "266834", 2: "853999", 3: "947890", 4: "541561", 5: "886001", 6: "522440"}   # created 28 Nov 2026
+LIVE_RECAP = {1: "331658", 2: "338646", 3: "139961", 4: "105360", 5: "934786", 6: "122876"}

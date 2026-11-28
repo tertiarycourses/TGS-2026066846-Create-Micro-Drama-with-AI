@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import course_data as C
 from data_labs import LABS, PP_EVIDENCE
 import ccdeck as K
+import slides_v2 as V
 from ccdeck import (cover, section, cards, rows, timeline, loop, compare, table, image, statement, prompt, lab_intro,
                     lab_flow, hub, trainer, flow, tip, header, card, text, rich, icon, line, circle, box, picture,
                     bignum, phone, beats, chart, storyboard, notes, source, trainer_named,
@@ -57,10 +58,21 @@ def render(spec, kick):
     elif k == "chart": chart(D, kick, t, spec["cats"], spec["series"], spec["takeaways"], sub=sub, ytitle=spec.get("ytitle"), tipt=tp)
     elif k == "storyboard": storyboard(D, kick, t, spec["frames"], sub=sub, tipt=tp, dark=dark)
     elif k == "prompt": prompt(D, kick, t, spec["text"], sub=sub, side=spec.get("side"), label=spec.get("label", "PROMPT"), dark=dark)
+    # v2.0 kinds (slides_v2.py)
+    elif k == "video":   # house rule (7 Nov 2026): long tutorials are research only, cited in the trainer's notes, never linked for learners
+        if "/shorts/" in spec["url"]: V.video(D, kick, t, spec["url"], spec["points"], sub=sub, src=spec.get("src"), dark=dark)
+        else: cards(D, kick, t, [(a_, b_, ic) for (a_, b_), ic in zip(spec["points"], ("bolt", "loop", "rocket", "flag", "check"))], sub=sub, cols=len(spec["points"]),
+                    dark=dark, tipt=tp, bottom=5.75 if tp else 6.2, desc_pt=16)
+    elif k == "charsheet": V.charsheet(D, kick, t, spec["notes_"], sub=sub, tipt=tp)
+    elif k == "angles": V.angles(D, kick, t, spec["items"], sub=sub, tipt=tp)
+    elif k == "covers": V.covers(D, kick, t, spec["points"], sub=sub, tipt=tp)
+    elif k == "chain": V.chain(D, kick, t, spec["eps"], sub=sub, tipt=tp)
+    elif k == "ladder": V.ladder(D, kick, t, spec["steps"], sub=sub, tipt=tp)
+    elif k == "shot": V.shot(D, kick, t, asset(spec["path"]), spec["steps"], sub=sub, label=spec.get("label"), tipt=tp)
     else: raise SystemExit(f"unknown slide kind {k!r} in {t!r}")
     s = last()
-    if spec.get("src"): source(D, s, spec["src"])
-    notes(s, spec.get("x", t))
+    if spec.get("src") and k not in ("video",): source(D, s, spec["src"])
+    notes(s, spec.get("x", t) + (f" Trainer research (not for learners; long video): {spec['src']}." if k == "video" and "/shorts/" not in spec["url"] else ""))
     SPEC_SLIDE[t] = D.n
     return s
 
@@ -89,7 +101,7 @@ notes(last(), "Any trainer delivering this run fills in this card: name, title, 
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/tertiary-ppt-design"))
 try:
     import trainer_badges as TB
-    BADGES = [(asset(img), nm) for img, nm in TB.BADGES]; CERT_LINE = TB.CERT_LINE
+    BADGES = [(os.path.join(TB.ART, img) if os.path.exists(os.path.join(TB.ART, img)) else asset(img), nm) for img, nm in TB.BADGES]; CERT_LINE = TB.CERT_LINE
 except Exception:   # the course copy of the assets and the line (kept in step by trainer_badges.py --fix)
     BADGES = [(asset("badge-claude-certified-architect-foundations.png"), "Badge Claude Certified Architect Foundations"),
               (asset("badge-claude-certified-developer-foundations.png"), "Badge Claude Certified Developer Foundations"),
@@ -118,15 +130,9 @@ cards(D, "Housekeeping", "Ground Rules", [
     ("Generate responsibly", "No real people, no real brands, no cloned voices without consent.", "shield")], cols=3, bottom=5.9)
 notes(last(), "Stress the last rule: learners generate only fictional people and brands in this course.")
 
-s = D.new(); header(D, s, "Roadmap", "Course Outline", "Six topics take one series from idea to analytics. Day 1 is story. Day 2 is screen.")
-for i, tp in enumerate(C.TOPICS):
-    r, c = divmod(i, 3); x = 0.6 + c * 4.1; y = 2.4 + r * 2.2; dk = tp["day"] == 2
-    card(s, x, y, 3.9, 2.05, fill=CHAR if dk else WHITE)
-    circle(s, x + 0.22, y + 0.2, 0.56, ACC); text(s, x + 0.22, y + 0.2, 0.56, 0.56, str(tp["num"]), 18, WHITE, bold=True, font=SERIF, align="c", anchor="m", autofit=False)
-    text(s, x + 0.92, y + 0.16, 2.8, 0.28, f"TOPIC {tp['num']}  ·  DAY {tp['day']}  ·  {tp['lo']}", 10, ACC, bold=True, autofit=False)
-    text(s, x + 0.92, y + 0.42, 2.85, 0.46, tp["title"], 14.5, WHITE if dk else INK, bold=True, font=SERIF, minpt=10.5)
-    text(s, x + 0.22, y + 0.95, 3.5, 1.02, "\n".join("•  " + it for it in tp["items"][:3]), 10.5, SOFT if dk else MUTED, lh=1.12, minpt=8.5)
-notes(s, "Walk the six topics. Each topic is 140 minutes and ends with its own lab on the same series.")
+V.course_map(D, C, LABS)
+notes(last(), "Walk the six topics. Each topic is 140 minutes and ends with its own lab on the same series. Every card is a link: "
+              "click one in Slide Show to jump to that topic; each topic opener has a Course map button back here.")
 
 cards(D, "What you'll achieve", "Learning Outcomes",
       [(f"{lo.split(':')[0]} · {C.LO_SHORT[i]}", lo.split(": ", 1)[1], C.LO_ICON[i]) for i, lo in enumerate(C.LEARNING_OUTCOMES)],
@@ -183,6 +189,20 @@ loop(D, "Your toolkit", "Three Tools Carry the Whole Pipeline", [
     sub="Use the accounts you already have. Your trainer confirms the class set-up for Higgsfield before Lab 4.",
     foot="Tools change monthly. The method does not: write to the format, prompt in five parts, cut for the thumb, read the curve.")
 notes(last(), "Name the three tools and the spreadsheet. Check that every learner can sign in to an AI assistant, Higgsfield and CapCut before Day 2.")
+cards(D, "Your toolkit", "Nine Claude Skills Do the Heavy Lifting", [
+    ("micro-drama-showrunner", "Runs the whole show: brief, show notes, episode by episode, with two stops before money is spent. All labs.", "kanban"),
+    ("micro-drama-story", "Premise, tropes, the four moves and the five story rules; writes the series bible and script. Labs 2 and 3.", "book"),
+    ("higgsfield-storyboard", "Shot sizes, angles and moves; cheap storyboard stills checked before any video. Lab 3.", "camera"),
+    ("higgsfield-reference-sheets", "Character sheets (front without the head, back, face), props and places. Lab 4.", "user"),
+    ("higgsfield-video", "Five-part prompts with cast, lines and voice; drafts, extensions and the Prompt Log. Lab 4.", "video"),
+    ("micro-drama-edit", "CapCut, LahLah Video or all in Claude: freeze-frames, flashbacks, captions, the mix. Lab 5.", "film"),
+    ("micro-drama-cover-trailer", "Portrait app covers (about 3:4) and 9:16 covers, and a one-minute trailer script. Lab 6.", "image"),
+    ("micro-drama-publish", "Release plan, free-to-paid money plan and the analytics loop. Lab 6.", "chart"),
+    ("lahlah-drama", "Drives the LahLah Drama app and hands the edit to LahLah Video. Labs 4 and 5.", "layers")],
+    sub="Each skill is a folder in labs/skills/. Add it to Claude Code (~/.claude/skills/) or upload its zip in Claude: Settings → Capabilities → Skills.",
+    cols=3, desc_pt=11.5, bottom=6.65)
+notes(last(), "Show labs/skills/README.md. Learners with Claude install the skills now; learners on ChatGPT or Gemini use the same prompts from the Lab Prompts page. "
+              "Connect Higgsfield in Claude under Settings → Connectors before Lab 4.")
 
 s = D.new(); header(D, s, "Roadmap · Hands-on", "Lab Materials and the Lab Prompts Page",
                     "Everything you need is in the course folder: an instructions PDF, data, checkers and copy-ready prompts for every lab.")
@@ -286,11 +306,18 @@ for tp in C.TOPICS:
     L = LABS[n - 1]
     if n == 4: mark("day2")
     mark(f"t{n}")
-    section(D, f"Topic {n}  ·  Day {tp['day']}", tp["title"], tp["items"], sub=f"{tp['lo']} · assessed in the {C.LO_ASSESSED[n - 1]}")
-    notes(last(), f"Topic {n} ({tp['lo']}, 140 minutes): {C.LEARNING_OUTCOMES[n - 1].split(': ', 1)[1]}")
+    V.topic_open(D, C, tp, L)
+    notes(last(), f"Topic {n} ({tp['lo']}, 140 minutes): {C.LEARNING_OUTCOMES[n - 1].split(': ', 1)[1]} Assessed in the {C.LO_ASSESSED[n - 1]}.")
     before = D.n
+    if getattr(T, "POLL", None):
+        q, opts, nt = T.POLL; V.poll(D, kick, q, opts, how="Scan the QR on the next slide to vote, or raise 1, 2, 3 or 4 fingers.")
+        notes(last(), "Room poll. " + nt)
+        V.live_poll(D, n, kick, q, C.LIVE_POLLS[n], C.LIVEPOLL_URL, notes="If the app is down, run the poll by show of hands from the previous slide. " + nt)
     mark(f"t{n}a")
     for sp in T.A: render(sp, kick)
+    if getattr(T, "QUOTE", None):
+        q, who, qs = T.QUOTE; V.quote(D, q, who, kicker=f"Topic {n} · One line to remember", src=qs)
+        notes(last(), "Read the line aloud and ask what it means for The Kueh Heiress. " + (qs or ""))
     mark(f"t{n}disc"); render(T.DISCUSS, kick + " · Discussion")
     mark(f"t{n}demo1")
     for sp in T.DEMO1: render(sp, kick + " · Demonstration")
@@ -300,6 +327,11 @@ for tp in C.TOPICS:
     for sp in T.DEMO2: render(sp, kick + " · Demonstration")
     N_CONCEPT[n] = D.n - before
     lab_block(L)
+    if getattr(T, "RECAP", None):   # v59 house rule: a live recap poll, not a clickable MCQ; the QUIZ items become the trainer's recap points
+        mark(f"t{n}quiz"); rq, ro = T.RECAP
+        V.live_poll(D, n, kick, rq, C.LIVE_RECAP[n], C.LIVEPOLL_URL, label="Recap poll",
+                    notes="Show the tally, then ask the biggest group why. Recap the topic with these questions: "
+                          + " ".join(f"({i}) {q} Answer: {o[ok]}. {why}" for i, (q, o, ok, why) in enumerate(getattr(T, "QUIZ", []), 1)))
     mark(f"t{n}debrief"); render(T.DEBRIEF, kick + " · Discussion")
     mark(f"t{n}end")
 
@@ -320,7 +352,7 @@ rows(D, "Wrap-up", "Keep the Series Going After Class", [
     ("layers", "Finish the season", "Episodes 2 to 6 are already in your series bible. Produce one a week with the same five-part prompt and Prompt Log."),
     ("chart", "Publish, then read the curve", "Post Episode 1 with the AI label on. After 48 hours, find the steepest drop and change one thing in Episode 2."),
     ("shield", "Stay on the right side of rights", "Fictional people only, licensed music only, written consent for any real face or voice."),
-    ("grad", "Take it to work", "The IMDA-TikTok Microdrama Programme supports accredited media companies. Bring your bible and your Episode 1 to that conversation.")], dark=True)
+    ("grad", "Take it to work", "The IMDA-TikTok Microdrama Programme supports Singapore media professionals. Bring your bible and your Episode 1 to that conversation.")], dark=True)
 notes(last(), "Four next steps. The IMDA-TikTok programme was announced on 1 October 2026; check its current terms on imda.gov.sg.")
 
 s = D.new(); header(D, s, "Learning Management System", "Courseware and Assessment on the LMS",
@@ -365,6 +397,7 @@ text(s, 0.9, 6.6, 11, 0.4, "enquiry@tertiaryinfotech.com   |   +65 6100 0613   |
 K.footer(D, s)
 notes(s, "Thank the class. Remind them the courseware stays on the LMS.")
 
+print(f"  internal links resolved: {V.resolve()}")
 OUT = os.path.join(REPO, "courseware", f"{C.SHORT_TITLE}-{C.VERSION}.pptx")
 D.save(OUT)
 mark("end")

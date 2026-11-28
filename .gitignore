@@ -47,3 +47,10 @@ courseware/.~lock.*
 # Brochure build data and the Assessment Summary Record (course admin, published on Drive and the TMS, not GitHub)
 courseware/brochure/
 **/Assessment Summary Record*
+
+# Claude skill zips are learner downloads (prompts page links them)
+!labs/skills/zips/
+!labs/skills/zips/*.zip
+
+# Source references (private)
+/reference/

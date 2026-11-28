@@ -1,8 +1,9 @@
 REFERENCE ASSET LIST FOR EPISODE 1 (what the trainer's demo produced; use it if you run out of credits)
 Fictional training data: Ondeh Days, The Kueh Heiress, every person and every number are invented for this course.
 
-char-mei-lin.png     character sheet: front, three-quarter and profile views of Mei Lin
-bg-shop-night.png    the empty shop at night: glass counter, mosaic floor, one warm bulb
+MeiLinSheet.png      character sheet: front without the head, back, face close-up of Mei Lin
+TinSheet.png         prop sheet: the tin closed, open, with the gap, the lining and the torn half card
+ShopNight.png        the empty shop at night, three-quarter view: glass counter, mosaic floor, one warm bulb
 shot-01.mp4          hands spread the recipe cards; one gap (3 s used)
 shot-02.mp4          Mei Lin counts the cards (8 s used)
 shot-04.mp4          Darren steps through the shutter with a blank sheet (7 s used)

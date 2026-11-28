@@ -33,17 +33,17 @@ A = [
       x="Compare two prompts for the same shot. The vague prompt leaves framing, light, expression and even the number of people to the model. The five-part prompt fixes each of them, "
         "and it reads like a row of the shot list. That is the point of yesterday's planning: the shot list is the prompt, written early."),
  dict(k="flow", t="One Face Across Six Shots: the Character Sheet Method", s="Most AI micro dramas break here. Four habits hold a character together.",
-      steps=[("user", "Generate one sheet", "Front, three-quarter and profile views, same outfit, plain background."),
+      steps=[("user", "Generate one sheet", "Front without the head, back and a face close-up, one outfit, plain grey."),
              ("image", "Attach it every time", "Use it as the reference or start image for every shot of that character."),
              ("hash", "Repeat four identity words", "Low ponytail, blue shirt, rolled sleeves, silver watch. Never reword them."),
              ("cube", "Lock the place too", "One backplate of the shop, reused, so the room does not change."),
              ("eyecheck", "Compare side by side", "Put each new shot beside the sheet before you accept it.")],
       tip="Higgsfield's video models accept image references and a start image; that is what makes this method work in class.",
       src=_SRC_HF,
-      x="Character consistency is where most AI micro dramas break. Generate one character sheet with three views of the same person. Attach that image to every shot of the character. "
+      x="Character consistency is where most AI micro dramas break. Generate one character sheet with three panels: the body from the front with the head left out, the body from the back and a close-up of the face. Attach that image to every shot of the character. "
         "Repeat the same identity words in every prompt and never reword them. Generate one backplate of the location and reuse it. Then compare each new shot with the sheet before accepting it."),
  dict(k="cards", t="Images First: Sheets, Backplates and Stills", s="Stills are quick to generate and quick to fix. Get them right before you spend on video.", cols=3,
-      items=[("Character sheet", "Head and shoulders, three views, even light, no text. It is a reference, not a poster.", "user"),
+      items=[("Character sheet", "Front without the head, back, face close-up, even light, no text. It is a reference, not a poster.", "user"),
              ("Backplate", "The empty location at the right time of day. No people, no readable signs, static camera height.", "image"),
              ("Story stills", "A photograph, a prop, a detail. Animate them in the editor with a slow push-in under voice-over.", "camera")],
       tip="Image first, then image-to-video: a still you approve becomes the first frame, so the clip starts where you want it.",
@@ -127,3 +127,98 @@ DEBRIEF = dict(k="cards", t="Lab 4 Debrief: Your Worst First Result", s="Show th
              ("What did you change?", "Read out the one line you rewrote.", "pen"),
              ("What would you re-plan?", "Name one shot you would rewrite in the shot list rather than prompt again.", "route")],
       x="Discussion. Each volunteer shows a failed first result, the one line they changed and its effect, and names one shot they would re-plan instead of prompting again.")
+
+# ====================================================================== v2.0 additions (28 Nov 2026): sheets, cinematic prompts, Claude + Higgsfield
+def _after(lst, title, *specs):
+    i = next(n for n, sp in enumerate(lst) if sp["t"] == title)
+    lst[i + 1:i + 1] = list(specs)
+
+POLL = ("Mei Lin's Face Changes Between Shot 2 and Shot 3. What Do Viewers Do?",
+        ["Nothing. Nobody notices", "They notice, but keep watching", "They stop believing and swipe", "They comment 'AI' and keep watching"],
+        "Faces changing between scenes is one of the biggest problems in AI micro drama. Today's first fix is the character sheet.")
+
+_after(A, "One Face Across Six Shots: the Character Sheet Method",
+ dict(k="charsheet", t="The Character Sheet: Front Without the Head, Back, Face Close-Up",
+      s="One image per character, on plain grey. The video model takes the outfit from the body and the face from one place only.",
+      notes_=[("Leave the head off the front", "If two panels show a face, the model may use one in one shot and the other in the next. One face reference, one face."),
+              ("Back view, same outfit", "Shots from behind and over the shoulder stay true to the clothes, the hair and the ponytail."),
+              ("Face close-up on the right", "Made first as its own picture (MeiLinFace), then combined with the outfit into MeiLinSheet.")],
+      tip="Plain grey background, not white or black. A flashback look is a second sheet edited from the first: change the clothes, keep the face.",
+      x="A character sheet is one image with three panels on a plain grey background: the full body from the front with the head left out, the full body from the back, and "
+        "a close-up of the face. The front panel has no head on purpose: if the sheet showed two faces, the video model might copy one in one shot and the other in the next. "
+        "Make the face first as its own picture, then combine it with the outfit. For a second look, such as a flashback outfit or hair let down, edit the approved sheet and "
+        "keep the face the same."),
+ dict(k="cards", t="Props and Places Get Sheets Too", s="If it shows up twice, it gets a sheet. Every sheet gets a name you reuse.", cols=3,
+      items=[("Props: every angle, every state", "TinSheet shows the tin closed, open, with the gap in the cards, and the torn half card.", "box"),
+             ("Small details: their own close-up", "Mei Lin's silver watch or Vivian's jade bangle, attached with the sheet.", "search"),
+             ("Places: empty, three-quarter view", "ShopNight: counter, mosaic floor, one bulb. No people; they come from their own sheets.", "store"),
+             ("Name each reference once", "MeiLinFace, MeiLinSheet, TinSheet, ShopNight. The same name in every prompt.", "file"),
+             ("Attach in a fixed order", "Location, then people, then props, and the prompt numbers them in that order.", "list"),
+             ("Log every sheet", "Each sheet is a row in the Prompt Log, with its prompt and the version you accepted.", "check")],
+      tip="A straight-on room looks good once. A three-quarter view shows more of the layout, so the model guesses less when the camera angle changes.",
+      x="Anything that appears in more than one shot gets its own reference picture. A prop sheet shows the object from every angle and in every state it appears in, such as "
+        "the tin closed, open and with the missing card. Small details get a separate close-up. Locations are generated empty, in a three-quarter view that shows more of the "
+        "layout, because the people come from their own sheets. Give each reference one name and attach them in the same order every time."))
+
+_after(B, "Voice, Dialogue and Sound: Generate What the Ear Expects",
+ dict(k="table", t="Cinematic Prompting: Beyond the Five Parts", s="Keep the five-part prompt. Add these lines when the shot has people, speech or a move.",
+      head=["Add", "What it does", "Example for Episode 1"],
+      body=[("REFERENCES", "Numbers the attached sheets in order", "Image 1 ShopNight, Image 2 MeiLinSheet, Image 3 TinSheet"),
+            ("CAST", "Names everyone, then closes the door", "Mei Lin, and nobody else"),
+            ("CAMERA", "One move, one lens", "Slow push-in, 50mm, ends on her eyes"),
+            ("DIALOGUE", "Exact words, and when they end", "'I can fix this.' Spoken in English exactly as written; ends 2 s before the clip ends"),
+            ("VOICE", "The voice card, pushed for the emotion", "Quick, flat Singapore English, quieter than usual, holding back tears"),
+            ("FILM LOOK", "The same line in every prompt of the series", "Warm tungsten key, teal shadows, 35mm grain, shallow depth of field")],
+      colw=[2.0, 4.0, 6.1],
+      tip="End every spoken line two to three seconds before the clip ends. The silence lets clips join cleanly in the edit.",
+      x="The five-part prompt (shot type, subject, action, lighting, style) stays the core of every video prompt. For cinematic shots with people and speech, add six lines: "
+        "the references in the order they are attached, the cast closed with 'and nobody else', one camera move with a lens, the exact dialogue with when it ends, the character's "
+        "voice card adjusted for the emotion, and one film look repeated in every prompt of the series so every shot looks like the same show."),
+ dict(k="video", t="Claude Plans, Higgsfield Shoots: One Chat From Story to Episode", url="https://youtu.be/pZHpPONR-Cw",
+      s="With the Higgsfield connector, Claude builds a 90-second episode in one conversation. Your taste still decides what is kept.",
+      points=[("Connect once", "Claude → Connectors → add Higgsfield, sign in, approve. Claude can now call every Higgsfield model."),
+              ("Plan, then approve", "Claude writes the clip-by-clip plan and asks before it spends any credit."),
+              ("Fewer, longer takes", "Too many short clips feel disconnected; extend each clip so scenes flow."),
+              ("Fix in plain words", "'Add a clear head shake before she stops talking.' Claude edits only that clip.")],
+      tip="Claude is quick with ideas; it lacks your taste. Change the plan before you approve it: fewer clips, more camera movement.",
+      src="Mira AI, 'The Only AI Micro Drama Tutorial You Need', YouTube, 17 Nov 2026",
+      x="Connected to Higgsfield through its MCP connector, Claude can build a whole episode in one chat: a plan approved before any credit is spent, reference sheets, key frames, "
+        "a first 30-second clip that sets the look and the voices, the rest of the episode, and fixes requested in plain language. Human taste still decides the result: fewer and "
+        "longer takes rather than many short clips, more camera movement, and real text on any page the camera sees."),
+ dict(k="flow", t="The Claude + Higgsfield Workflow Has Two Stops", s="Claude does the heavy work. You decide at the two points where money is at risk.",
+      steps=[("file", "Plan", "The skill reads the show brief, the bible and the show notes, and writes the episode plan."),
+             ("user", "Sheets", "Characters, props and places, each checked and named."),
+             ("eyecheck", "STOP 1: storyboard", "Cheap stills of every shot. You check every face against the sheets."),
+             ("coins", "STOP 2: price", "Claude shows the cost of the clips. Nothing is made until you say yes."),
+             ("video", "Clips, then the final", "480p drafts first; upscale the takes you keep. Log every version.")],
+      tip="Test the first 30 seconds before the rest: it sets the look and every character's voice. A wrong voice there repeats in every clip after it.",
+      x="With the Higgsfield connector, Claude can run the whole pipeline in one conversation, guided by the course skills in labs/skills/. Two stops keep you in charge: the "
+        "storyboard review, where every face is checked against the sheets while fixing costs cents, and the price check, where Claude shows the cost of the clips and waits for "
+        "your approval. Generate the first 30 seconds as a test, use 480p drafts, and upscale only the takes you keep."))
+
+_after(DEMO2, "One Voice Line, One Room Tone and the Disclosure Row",
+ dict(k="shot", t="LahLah Drama: the Whole Pipeline in One App, With the Course's Rules", path="lahlah-drama-season.png",
+      s="The free companion app checks every step against the course rules and writes the Prompt Log for you.",
+      steps=[("Bible and season", "Logline, characters, six episodes; stakes that fall are flagged as you type."),
+             ("Beats, script, shots", "Hook by second 3, 90 words a minute, one action per shot."),
+             ("Prompts and log", "Five-part prompts with the identity words added by code; every version logged."),
+             ("Export pack", "Course CSVs, captions, a rough cut and lahlah-edit.json for LahLah Video.")],
+      label="LahLah Drama · the Season planner for The Kueh Heiress · mock providers need no key and no credits",
+      x="LahLah Drama is the course's companion app. It runs on your own computer and takes a series from a one-sentence premise to a rough-cut pack, episode after episode, "
+        "with the course's rules checked at every step. Its mock providers run the whole pipeline with no key and no credits; with the Higgsfield command-line tool and paid "
+        "generation switched on, it sends the same five-part prompts to Higgsfield and shows the cost first."))
+
+QUIZ = [
+ ("Why does the front panel of a character sheet have no head?",
+  ["To save credits", "So the model has only one face to copy: the close-up", "Because heads are hard to generate", "To leave room for the name"], 1,
+  "Two faces on one sheet let the model pick a different one in different shots. One face reference keeps the character the same."),
+ ("The tin appears in four shots: closed, open, with a gap, and with a torn card. What do you make?",
+  ["Nothing: describe it in each prompt", "One prop sheet that shows every angle and every state", "Four separate videos", "A location sheet"], 1,
+  "If it shows up twice, it gets a sheet, with every state it is seen in."),
+ ("When may Claude generate the clips?",
+  ["As soon as the script is written", "After you have checked the storyboard and approved the price", "Whenever credits are available", "Only at 1080p"], 1,
+  "Two stops: check the storyboard while fixing costs cents, then approve the price. Nothing paid is made before both."),
+]
+
+# v2.0 recap poll (house rule, v59 reference deck): a live survey question replaces the clickable MCQ; QUIZ stays as the trainer's recap notes and the LG self-check
+RECAP = ('What Broke First When You Generated Your Shots?', ['The face changed between shots', 'The prop changed state', 'The voice did not fit the character', 'A stranger walked into the frame'])

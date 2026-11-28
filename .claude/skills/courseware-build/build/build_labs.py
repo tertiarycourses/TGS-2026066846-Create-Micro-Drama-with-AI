@@ -37,6 +37,15 @@ code{font:13px Menlo,Consolas,monospace}a{color:var(--acc)}"""
 PRINT = "@page{size:A4;margin:14mm}body{background:#fff;font-size:13.5px}.wrap{max-width:none;padding:0}.step{border-color:#ddd}"
 def e(t): return html.escape(str(t))
 
+import re, shutil
+def skill_desc(name):
+    """First sentence of a skill's frontmatter description (labs/skills/<name>/SKILL.md)."""
+    t = open(os.path.join(REPO, "labs", "skills", name, "SKILL.md"), encoding="utf-8").read()
+    m = re.search(r"^description:\s*(.+?)$", t, re.M); d = (m.group(1) if m else "").strip().strip('"').strip(">").strip()
+    if not d:
+        m = re.search(r"^description:\s*[>|]-?\s*\n((?:\s+.+\n)+)", t, re.M); d = " ".join(x.strip() for x in m.group(1).splitlines()) if m else ""
+    return d.split(". ")[0].rstrip(".") + "."
+
 def slides_of(L):
     a, b = MAP.get(f"lab{L['num']}"), MAP.get(f"lab{L['num']}end")
     return f"slides {a} to {b - 1}" if a and b else ""
@@ -51,6 +60,11 @@ def lab_html(L):
          f"<p><b>Tools:</b> {e(L['tools'])}<br><b>Your call:</b> {e(L['human'])}</p>",
          f"<p class='note'><b>Copy prompts in one click:</b> open <code>prompts/index.html</code> in the course folder (it works offline), or <a href='{C.PROMPTS_URL}#lab-{L['code']}'>{C.PROMPTS_URL}#lab-{L['code']}</a>.</p>",
          "<h2>Before you start</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in L["prereq"]) + "</ul>",
+         ("<h2>Claude skills for this lab</h2><p>Optional. The prompts below work in any AI assistant. In Claude, these skills do the same steps for you and stop before anything costs money. "
+          "They are in this folder's <code>skills/</code> subfolder; the zips are in <code>labs/skills/zips/</code>.</p><table><tr><th>Skill</th><th>What it does</th></tr>"
+          + "".join(f"<tr><td><code>{e(k)}</code></td><td>{e(skill_desc(k))}</td></tr>" for k in L.get("skills", [])) + "</table>"
+          "<p class='meta'>Install in Claude Code: copy the skill folder to <code>~/.claude/skills/</code>. In the Claude app: Settings → Capabilities → Skills → upload the zip. "
+          "Connect Higgsfield in Claude under Settings → Connectors before Lab 4.</p>") if L.get("skills") else "",
          "<h2>What is in this folder</h2><table><tr><th>File</th><th>What it is</th></tr>" +
          "".join(f"<tr><td><code>data/{e(f)}</code></td><td>{e(M.DESCR.get(f, ''))}</td></tr>" for f in sorted(F["data"])) +
          "".join(f"<tr><td><code>scripts/{e(f)}</code></td><td>{e(M.SDESCR.get(f, ''))}</td></tr>" for f in sorted(F["scripts"])) +
@@ -78,7 +92,14 @@ def to_pdf(txt, out):
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={out}", "file://" + src], check=True, capture_output=True)
 
 def prompts_page():
-    nav = "".join(f"<a href='#lab-{L['code']}'>{L['label']}</a>" for L in LABS)
+    nav = "<a href='#skills'>Skills</a>" + "".join(f"<a href='#lab-{L['code']}'>{L['label']}</a>" for L in LABS)
+    sk = sorted({k for L in LABS for k in L.get("skills", [])} | {"micro-drama-showrunner"})
+    skills_html = ("<section class='lab' id='skills'><p class='k'>Claude skills · optional · free</p><h2>Nine skills that run the labs in Claude</h2>"
+                   "<p class='hook'>Copy a prompt below into any assistant, or install a skill and let Claude do the step, with a stop before anything costs money.</p>"
+                   + "".join(f"<div class='plain'><b>{e(k)}</b> · <a href='../labs/skills/zips/{e(k)}.zip'>download zip</a> · <a href='../labs/skills/{e(k)}/SKILL.md'>read it</a>"
+                             f"<p>{e(skill_desc(k))} Used in: {e(', '.join(L['label'] for L in LABS if k in L.get('skills', [])) or 'every lab')}.</p></div>" for k in sk)
+                   + "<div class='plain'><b>Install</b><p>Claude app: Settings → Capabilities → Skills → upload the zip. Claude Code: copy the folder to ~/.claude/skills/. "
+                     "Then connect Higgsfield: Settings → Connectors → add Higgsfield and sign in.</p></div></section>")
     secs = []; n = 0
     for L in LABS:
         rel = f"../labs/{L['slug']}"; blocks = []
@@ -117,7 +138,7 @@ This page also works offline: open <code>prompts/index.html</code> from the down
 <div class="intro"><b>Get the lab folders first.</b> Download the course folder from the LMS, or <a href="{C.REPO_URL}/archive/refs/heads/main.zip">download the course ZIP</a>, and unzip it.
 Each folder under <code>labs/</code> holds the instructions as a PDF, the data, optional checkers and an empty <code>outputs/</code> folder for your work.<br>
 <b>Four screenshots feed the Practical Exam.</b> Look for 📸 in Labs 2, 3, 4 and 5 and keep each screenshot: Lab 2 for Task 1, Lab 3 for Task 2, Lab 4 for Task 3, Lab 5 for Task 4.</div>
-<nav aria-label="Labs">{nav}</nav>{''.join(secs)}
+<nav aria-label="Labs">{nav}</nav>{skills_html}{''.join(secs)}
 <p class="foot">{e(SYNTH)}<br>{e(FOOT)}</p></main><div id="status" role="status" aria-live="polite"></div>
 <script>
 function flash(m){{var s=document.getElementById('status');s.textContent=m;s.classList.add('on');setTimeout(function(){{s.classList.remove('on')}},1400)}}
@@ -143,6 +164,9 @@ def main(pdf=True):
         for name, txt in F["scripts"].items():
             dst = os.path.join(d, "scripts", name); open(dst, "w", encoding="utf-8").write(txt)
             os.chmod(dst, os.stat(dst).st_mode | stat.S_IXUSR)
+        if L.get("skills"):
+            for k in L["skills"]:
+                shutil.copytree(os.path.join(labs, "skills", k), os.path.join(d, "skills", k), dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
         if pdf: to_pdf(lab_html(L), os.path.join(d, f"LAB-{L['code']}-Instructions.pdf"))
         print("built", L["slug"])
     # trainer reference answers, each proved against its lab's checker
@@ -163,7 +187,7 @@ def main(pdf=True):
     os.makedirs(os.path.join(REPO, "prompts"), exist_ok=True)
     open(os.path.join(REPO, "prompts", "index.html"), "w", encoding="utf-8").write(prompts_page())
     open(os.path.join(REPO, "index.html"), "w", encoding="utf-8").write(ROOT_INDEX)
-    md = [os.path.join(r, f) for r, _, fs in os.walk(labs) for f in fs if f.endswith(".md")]
+    md = [os.path.join(r, f) for r, _, fs in os.walk(labs) for f in fs if f.endswith(".md") and f"{os.sep}skills{os.sep}" not in r + os.sep]
     assert not md, f"Markdown files under labs/: {md}"
     print("built prompts/index.html; no Markdown under labs/")
 

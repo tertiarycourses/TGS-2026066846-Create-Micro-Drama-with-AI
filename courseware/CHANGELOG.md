@@ -1,5 +1,13 @@
 # Changelog: Create Micro Drama with AI (TGS-2026066846)
 
+## v2.0 · 28 November 2026
+Revamp in the house pitch design of TGS-2023037472 (Business Innovation with Agentic AI and AI Agents).
+- Deck `Create Micro Drama with AI-v2.0.pptx` (209 slides): topic openers with a pitch and the LO, a clickable course map (132 internal links), a room poll and a quote per topic, and a clickable three-question knowledge check per topic.
+- New teaching: the four moves (hook, build-up, escalation, cliffhanger), winning tropes, the five story rules, every cliffhanger is the next hook, signature details and voice cards, shot size and angles, close-ups for tension, camera moves, storyboard first, the three-panel character sheet (front without the head, back, face close-up), prop and location sheets, cinematic prompting, the Claude + Higgsfield workflow, cinematic finishing effects, three ways to edit (CapCut, LahLah Video, all in Claude), covers, the trailer, and free-to-paid monetisation. Figures checked in `reference/sources-v2.md`. The five reference tutorials are long videos, so (house rule, 7 Nov 2026) they are cited only in the trainer's speaker notes; their lessons are taught as native slides.
+- Nine Claude skills in `labs/skills/` (folders and zips), copied into the labs that use them; Lab Prompts page lists them.
+- Labs 2 to 6: new steps (story rules check, storyboard, character and prop sheets, series finish, covers, trailer and money plan); the files the checkers read are unchanged.
+- Assessment v1.1: only the four lab slide numbers in the PP paper and key changed; every question is word for word. FG and AP v2.
+
 ## v1.0 · 20 November 2026
 First release, built from Course Proposal `CP_CASL_TIA_Create Micro Drama with AI V2`.
 - Deck `Create Micro Drama with AI-v1.0.pptx` (134 slides) in the Tertiary WSQ house design (ccdeck).

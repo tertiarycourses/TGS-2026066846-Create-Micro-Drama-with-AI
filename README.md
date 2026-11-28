@@ -9,7 +9,7 @@ Write, generate, edit and analyse a vertical micro drama episode in two days: a 
 | Duration | 2 days, 16 hours including 2 hours of assessment (Day 1: 9:00 am to 5:00 pm; Day 2: 9:00 am to 7:00 pm) |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/casl-create-micro-drama-with-ai.html) |
 | Funding | Up to 70% course-fee funding (up to 50% baseline; up to 70% for Singapore Citizens aged 40 and above and for SME-sponsored employees). Eligibility and terms apply. |
-| Courseware | v1.0 · 20 November 2026 |
+| Courseware | v2.0 · 28 November 2026 |
 
 [Open the lab steps and copyable prompts](https://tertiarycourses.github.io/TGS-2026066846-Create-Micro-Drama-with-AI/prompts/index.html) · [Download the course ZIP](https://github.com/tertiarycourses/TGS-2026066846-Create-Micro-Drama-with-AI/archive/refs/heads/main.zip)
 
@@ -17,11 +17,11 @@ Write, generate, edit and analyse a vertical micro drama episode in two days: a 
 
 You are the showrunner of **The Kueh Heiress**, a six-episode vertical micro drama commissioned by **Ondeh Days**, a fictional heritage kueh shop in Joo Chiat. Every name and number in the course is invented.
 
-Day 1 is story. You take a real micro drama episode apart to find the second it hooked you, set the format rules for your own series, build a logline, three characters and a six-episode arc, then write a 60-second Episode 1: a timed beat sheet, a script of 90 words or fewer and a shot list that marks every shot as generate, imply or build in the editor.
+Day 1 is story. You take a real micro drama episode apart to find the second it hooked you and set the format rules for your series. You build every episode on four moves (hook, build-up, escalation, cliffhanger), check it against five story rules, and make each cliffhanger the next episode's hook. You design characters the camera can tell apart in one second, with a signature detail and a voice card. Then you write a 60-second Episode 1 and storyboard it: shot sizes, close-ups that build tension, camera angles and moves, before a single paid clip is made.
 
-Day 2 is screen. You prompt in five parts (shot type, subject, action, lighting, style), hold one face across separately generated shots with a character sheet, and log every refinement. You cut the episode on a 9:16 timeline, fix the joins, mix dialogue over music, caption inside the safe zone and export. Then you read retention curves to the second and decide what Episode 4 does differently.
+Day 2 is screen. You build reference sheets first: the three-panel character sheet (front without the head, back, face close-up), prop sheets in every state and empty location plates. You prompt each clip in five parts plus the cast, the exact lines and a voice card, in Higgsfield directly or from Claude through the Higgsfield connector. You cut the episode in CapCut, LahLah Video or entirely in Claude, finish it like a series (freeze-frame cliffhanger, flashback flash, name cards, captions above the app buttons), and export. Then you design the covers and a one-minute trailer, plan free teaser episodes and paid episodes, and read retention curves to decide what Episode 4 does differently.
 
-Tools: an AI assistant you already use (ChatGPT, Claude or Gemini), Higgsfield for image, video and voice, CapCut for the edit, and a spreadsheet.
+Tools: an AI assistant you already use (Claude, ChatGPT or Gemini), Higgsfield for image, video and voice, CapCut or LahLah Video for the edit, and a spreadsheet. Nine optional Claude skills in [`labs/skills/`](labs/skills/) run the same steps for you, with a stop before anything costs money.
 
 ## Learning outcomes
 
@@ -35,15 +35,15 @@ Tools: an AI assistant you already use (ChatGPT, Claude or Gemini), Higgsfield f
 ## Topics covered
 
 1. **The Micro Drama Format.** What micro drama is; episode length, series structure and cadence; vertical framing; the first three seconds, retention and drop-off; platform conventions, subtitling and discovery.
-2. **Narrative Structure and Character.** A premise that sustains a series; series and episode arcs; want, obstacle and flaw; conflict, stakes and escalation; the hook, the turn and the cliffhanger.
-3. **Scripting and Shot Planning.** Dialogue at speed; beat sheets and scene breakdowns; shot lists and storyboards for vertical framing; coverage planning; writing to what AI tools can produce.
-4. **Generating Assets with AI.** Prompting for video and images; character consistency; voice, dialogue and sound; refining prompts; rights, likeness and disclosure.
-5. **Immersive Editing for Vertical Episodes.** Assembly; pace and rhythm; continuity across generated shots; sound design and mixing; colour, effects and titling.
-6. **Publishing and Performance Analysis.** Export and delivery; titles, thumbnails, captions and hooks; retention, completion and engagement; reading drop-off; deciding what to change.
+2. **Narrative Structure and Character.** A premise that sustains a series and the tropes viewers already love; the four moves (hook, build-up, escalation, cliffhanger); the five story rules; every cliffhanger is the next hook; want, obstacle and flaw, signature details and voice cards.
+3. **Scripting and Shot Planning.** Dialogue at speed; beat sheets and scene breakdowns; shot sizes and angles, close-ups for tension and camera moves; storyboard first; coverage planning; writing to what AI tools can produce.
+4. **Generating Assets with AI.** The five-part prompt and cinematic prompting; character, prop and location sheets; the Claude + Higgsfield workflow with its two stops; voice, dialogue and sound; refining prompts; rights, likeness and disclosure.
+5. **Immersive Editing for Vertical Episodes.** Assembly; pace and rhythm; continuity across generated shots; sound design and mixing; cinematic finishing effects; three ways to edit (CapCut, LahLah Video, all in Claude); fix only what is broken.
+6. **Publishing and Performance Analysis.** Export and delivery; covers and trailers; free teaser and paid episodes; retention, completion and engagement; reading drop-off; deciding what to change.
 
 ## Labs
 
-Each lab folder holds the instructions as a PDF, its data, optional checker scripts and an empty `outputs/` folder. **[Open the Lab Prompts page](https://tertiarycourses.github.io/TGS-2026066846-Create-Micro-Drama-with-AI/prompts/index.html)** to copy each prompt with one click; it also works offline from `prompts/index.html`.
+Each lab folder holds the instructions as a PDF, its data, optional checker scripts, an empty `outputs/` folder and, from Lab 2, the Claude skills that lab uses. **[Open the Lab Prompts page](https://tertiarycourses.github.io/TGS-2026066846-Create-Micro-Drama-with-AI/prompts/index.html)** to copy each prompt with one click; it also works offline from `prompts/index.html`.
 
 | Lab | Day | Exercise | Time |
 |---|---|---|---|
@@ -54,14 +54,18 @@ Each lab folder holds the instructions as a PDF, its data, optional checker scri
 | Lab 5 | 2 | [Edit Episode 1: cut for the thumb](labs/lab-05-edit-episode-1/LAB-05-Instructions.pdf) | 35 min |
 | Lab 6 | 2 | [Publish and analyse: let the curve rewrite Episode 4](labs/lab-06-publish-and-analyse/LAB-06-Instructions.pdf) | 30 min |
 
+## Claude skills
+
+Nine skills carry the course method into Claude: `micro-drama-showrunner`, `micro-drama-story`, `higgsfield-storyboard`, `higgsfield-reference-sheets`, `higgsfield-video`, `micro-drama-edit`, `micro-drama-cover-trailer`, `micro-drama-publish` and `lahlah-drama`. Read [labs/skills/README.md](labs/skills/README.md) to install them (Claude Code: copy the folders to `~/.claude/skills/`; Claude app: upload the zips in [labs/skills/zips/](labs/skills/zips/)) and to connect Higgsfield. The companion apps are [LahLah Drama](https://github.com/alfredang/LahLahDrama) and [LahLah Video](https://github.com/alfredang/LahLahVideo).
+
 ## Course materials in this repository
 
 | Material | Files |
 |---|---|
-| Slide deck | [PPTX](courseware/Create%20Micro%20Drama%20with%20AI-v1.0.pptx) · [PDF](courseware/Create%20Micro%20Drama%20with%20AI-v1.0.pdf) |
+| Slide deck | [PPTX](courseware/Create%20Micro%20Drama%20with%20AI-v2.0.pptx) · [PDF](courseware/Create%20Micro%20Drama%20with%20AI-v2.0.pdf) |
 | Learner Guide | [DOCX](courseware/LG-Create%20Micro%20Drama%20with%20AI.docx) · [PDF](courseware/LG-Create%20Micro%20Drama%20with%20AI.pdf) · [Markdown](LG-Create%20Micro%20Drama%20with%20AI.md) |
 | Lesson Plan | [DOCX](courseware/LP-Create%20Micro%20Drama%20with%20AI.docx) · [PDF](courseware/LP-Create%20Micro%20Drama%20with%20AI.pdf) |
-| Labs | [labs/](labs/) · [Lab Prompts page](prompts/index.html) · [Trainer reference examples](labs/trainer-reference/) |
+| Labs | [labs/](labs/) · [Lab Prompts page](prompts/index.html) · [Claude skills](labs/skills/) · [Trainer reference examples](labs/trainer-reference/) |
 | Change history | [CHANGELOG](courseware/CHANGELOG.md) |
 
 ## What is not in this repository

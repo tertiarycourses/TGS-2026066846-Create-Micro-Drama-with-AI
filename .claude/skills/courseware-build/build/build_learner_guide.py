@@ -29,7 +29,7 @@ REPO = _find_repo(HERE); ASSETS = os.path.join(os.path.dirname(HERE), "assets")
 MAP = json.load(open(os.path.join(HERE, "slide_map.json")))
 SPEC_SLIDE = json.load(open(os.path.join(HERE, "spec_slides.json")))
 RENDER = os.path.join(HERE, "_render")
-FIG_KINDS = ("phone", "beats", "chart", "storyboard", "timeline", "bignum")
+FIG_KINDS = ("phone", "beats", "chart", "storyboard", "timeline", "bignum", "charsheet", "angles", "covers", "chain", "ladder", "shot")
 GREY = RGBColor(0x55, 0x5B, 0x66); WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 
 doc = Document(); MD = []
@@ -128,11 +128,18 @@ def spec_out(sp, level=3, prefix=""):
         if sp.get("cards_"): BUL(sp["cards_"])
     elif k == "chart": BUL(sp["takeaways"])
     elif k == "storyboard": TBL(["Shot", "Framing", "What happens", "Coverage"], sp["frames"], [1.5, 0.9, 3.3, 1.1])
+    elif k == "video":
+        BUL(sp["points"])   # long tutorials are trainer research only: no link or title in the Learner Guide
+    elif k == "charsheet": BUL(sp["notes_"])
+    elif k == "angles": TBL(["Frame", "What it does"], [(lab, d) for _, lab, d in sp["items"]], [1.9, 4.9])
+    elif k in ("covers", "ladder"): BUL([(t, d) for _, t, d in sp.get("points") or sp.get("steps")])
+    elif k == "chain": TBL(["Episode", "Opens on", "Stops one moment too early"], sp["eps"], [1.7, 2.55, 2.55])
+    elif k == "shot": BUL(sp["steps"])
     elif k == "prompt":
         CODE(sp["text"])
         if sp.get("side"): BUL([(t, d) for _, t, d in sp["side"]])
     if sp.get("tip"): LEAD("Tip:", sp["tip"])
-    if sp.get("src"): LEAD("Source:", sp["src"])
+    if sp.get("src") and k != "video": LEAD("Source:", sp["src"])
 
 # ================================================================ front sections
 H("About This Guide")
@@ -219,6 +226,9 @@ for tp in C.TOPICS:
     LEAD("Finished early?", L["challenge"])
     H(f"Reflect on Topic {n}", 2)
     P(T.DEBRIEF.get("s", "")); BUL([(a, b) for a, b, *_ in T.DEBRIEF["items"]])
+    if getattr(T, "QUIZ", None):
+        P("Check yourself", bold=True)
+        BUL([(q, f"Answer: {o[ok]}. {why}") for q, o, ok, why in T.QUIZ])
 
 # ================================================================ closing sections
 H("Assessment Guide", new_page=True)

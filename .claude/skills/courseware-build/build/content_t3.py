@@ -61,7 +61,7 @@ DEMO1 = [
 
 B = [
  dict(k="table", t="The Shot List Is the Contract with Tomorrow", s="Nine columns. Fill them today and tomorrow's prompts almost write themselves.",
-      head=["Column", "What goes in it", "Why it matters"],
+      head=["Column", "What goes in it", "What it decides tomorrow"],
       body=[("shot, start, end", "Number and timing; no shot longer than 10 seconds", "Generated clips are short; long takes break"),
             ("framing", "ECU, CU, MCU, MS or insert", "Tall frames favour close framings"),
             ("subject", "ONE character or ONE object", "Two faces in a frame is where consistency fails"),
@@ -107,3 +107,90 @@ DEBRIEF = dict(k="cards", t="Lab 3 Debrief and Day 1 Recap: Can Your Partner Sho
              ("Offer the rewrite", "Split it, imply it or send it to the editor. Say which.", "pen"),
              ("Day 1 in one line", "Format, story, script: which of the three will you still be fixing tonight?", "flag")],
       x="Discussion. Swap shot lists with a partner, circle the shot most likely to fail in generation and propose a rewrite. Then recap Day 1 in one line each.")
+
+# ====================================================================== v2.0 additions (28 Nov 2026): shot sizes, angles, moves, storyboard first
+def _after(lst, title, *specs):
+    i = next(n for n, sp in enumerate(lst) if sp["t"] == title)
+    lst[i + 1:i + 1] = list(specs)
+
+POLL = ("A Character Hears Bad News. Where Do You Put the Camera?",
+        ["Wide, so we see the whole room", "Close on her face, and hold", "On the person delivering the news", "On the object the news is about"],
+        "All four are valid, and each gives a different feeling. Most micro dramas choose B, then cut to D. Today you learn to choose on purpose.")
+
+QUOTE = ("Pictures cost cents and video costs dollars. Never make a video until the storyboard is right.", None, None)
+
+_after(B, "The Shot List Is the Contract with Tomorrow",
+ dict(k="angles", t="Shot Size and Angle Set the Feeling Before Anyone Speaks",
+      s="Eight frames you will write into your shot list. Each one tells the viewer how to feel.",
+      items=[("WS", "Wide shot", "Where we are and who is alone. Use once, to set the place."),
+             ("MS", "Medium shot", "Body language and hands. The working shot of a conversation."),
+             ("CU", "Close-up", "One face fills the top of the frame. The default for a vertical screen."),
+             ("ECU", "Extreme close-up", "Eyes or a hand. Tension at its peak: the cliffhanger shot."),
+             ("OTS", "Over the shoulder", "Two people in one conflict, one face clear, one shoulder dark."),
+             ("LOW", "Low angle", "Camera below the eyes: this person holds the power."),
+             ("HIGH", "High angle", "Camera above: this person is small, trapped or losing."),
+             ("TOP", "Top-down", "Straight down on hands and objects: the tin, the cards, the gap.")],
+      tip="Vertical video favours the close-up: a face is the only thing a phone shows well at arm's length.",
+      x="Shot size and camera angle set the feeling of a moment before a word is spoken. A wide shot places the viewer; a medium shot shows hands and body language; a close-up "
+        "fills the vertical frame with one face; an extreme close-up holds the eyes or a hand at the height of tension. An over-the-shoulder shot puts two people in one conflict. "
+        "A low angle makes a character powerful, a high angle makes them small, and a top-down shot turns hands and objects into a clue."),
+ dict(k="rows", t="Cut Closer as the Stakes Rise, and Hold on the Face",
+      s="Tension is built by moving the camera in, shot by shot, until only the face is left.",
+      items=[("eye", "Start wider, end tighter", "Episode 1 runs MS → CU → ECU. The last shot is Mei Lin's eyes as the voice note cuts off."),
+             ("user", "Cut to the listener, not the speaker", "The reaction carries the drama. Darren reads the notice; we watch Mei Lin's face take it in."),
+             ("pause", "Hold one beat longer than is comfortable", "A face that keeps reacting after the line ends is where the viewer feels it."),
+             ("search", "Insert the object that matters", "A top-down insert of the gap in the cards says 'missing' with no words at all.")],
+      x="Close-ups build tension. Start a scene wider and move in shot by shot as the stakes rise, so that the most important moment is the tightest frame. Cut to the person "
+        "hearing the news rather than the person saying it, hold the reaction a beat longer than feels comfortable, and use an insert of the key object to say what words would "
+        "otherwise have to explain. End the episode on a face."),
+ dict(k="cards", t="Camera Moves Make a Simple Shot Cinematic",
+      s="A still camera reads as AI. Give most shots one deliberate move, written into the prompt.", cols=3,
+      items=[("Slow push-in", "The camera creeps towards a face as she realises. Rising tension.", "target"),
+             ("Pull-back reveal", "Start on a detail, pull back to show who else is in the room.", "eye"),
+             ("Whip pan", "A fast swing to a new person or sound. Surprise.", "bolt"),
+             ("Orbit", "The camera circles two people in a standoff. Pressure.", "loop"),
+             ("Handheld", "Small, nervous shake when a scene loses control.", "hand"),
+             ("Locked-off", "Dead still, on purpose, for a confession or a cold threat.", "lock")],
+      tip="One move per shot. Two moves in four seconds and the model invents its own cut.",
+      x="A camera that never moves is one of the quickest signs of AI video. Give most shots one deliberate camera move and write it into the prompt: a slow push-in for a "
+        "realisation, a pull-back to reveal who else is present, a whip pan for surprise, an orbit for a standoff, a handheld shake when control is lost, and a locked-off frame "
+        "when stillness itself is the point. One move per shot keeps the model from inventing cuts."))
+
+_after(DEMO1, "Episode 1 as Eight Vertical Shots",
+ dict(k="video", t="Storyboard First: a Daily Episode Workflow with Claude", url="https://youtu.be/nkv2LINrwxE",
+      s="Plan the show once, then make an episode a day. The storyboard is where every choice is made, before money is spent.",
+      points=[("One folder per show", "A show brief, an outline and show notes that Claude reads before every episode."),
+              ("A storyboard page", "Picture, camera move, action and line for every shot, checked before any video."),
+              ("Check every face", "Claude and the human compare each frame with the reference sheets."),
+              ("Price shown first", "Claude shows the cost of the clips and waits for a yes.")],
+      tip="Spend the most on Episode 1: it has to hook. Keep the same sheets and film look when later episodes use a cheaper model.",
+      src="Andy Lo, 'Micro Dramas Made $11B. Make One a Day With Claude (Full Workflow)', YouTube, 31 Oct 2026",
+      x="A daily workflow with Claude starts by setting up the show once: a show brief, a five-episode outline and a show-notes file that records who knows what and who holds which prop. "
+        "Each day Claude writes the episode, checks it against five story rules, turns it into a shot list, draws every shot as a storyboard picture, checks every face against the "
+        "reference sheets, and shows the price before any video is made. The micro-drama-showrunner skill in labs/skills/ follows this loop."),
+ dict(k="table", t="Five Production Rules That Go into Every Shot", s="Each rule fixes a failure seen in real AI video tests.",
+      head=["Rule", "Why", "Write it like this"],
+      body=[("One action per shot", "Four story moments in one 12-second clip and the model chooses its own cuts", "ACTION: she lifts the lid. (Nothing else.)"),
+            ("Name everyone, then 'and nobody else'", "Otherwise a stranger walks into the frame", "CAST: Mei Lin, and nobody else."),
+            ("Exact lines, spoken as written", "The model paraphrases or adds words", "DIALOGUE: 'Thirty days, Mei Lin.' Spoken in English exactly as written."),
+            ("The previous frame as reference", "People and props stay where they were", "Attach shot 2's frame when you draw shot 3."),
+            ("Fix only what is broken", "Regenerating a whole scene costs credits and loses what worked", "Remake the two bad seconds as a short new shot.")],
+      colw=[3.0, 4.4, 4.7],
+      x="Five production rules prevent the most common failures. Give each shot one action. Name everyone who appears and add 'and nobody else'. Write the exact lines and add "
+        "'spoken in English exactly as written'. When drawing a storyboard frame, attach the previous frame so people and props stay in place. And fix only what is broken: "
+        "if two seconds are wrong, make a short new shot for those two seconds."))
+
+QUIZ = [
+ ("Which shot builds the most tension at the cliffhanger?",
+  ["A wide shot of the whole shop", "An extreme close-up on her eyes, held one beat", "A drone shot of Joo Chiat", "A medium shot of two people talking"], 1,
+  "Move closer as the stakes rise and end on the tightest frame: a face, held a beat longer than is comfortable."),
+ ("A low-angle shot of Vivian tells the viewer that...",
+  ["Vivian is losing", "Vivian holds the power in this scene", "The scene is a flashback", "Vivian is far away"], 1,
+  "A camera below the eyes makes a character look powerful. A high angle does the opposite."),
+ ("Why storyboard with still pictures before making any video?",
+  ["Stills look better on TikTok", "A picture is cheap to fix and a video clip is not", "The video model needs no reference", "Storyboards replace the shot list"], 1,
+  "Make your choices at the cheapest point: redrawing a frame costs cents, regenerating a clip costs dollars."),
+]
+
+# v2.0 recap poll (house rule, v59 reference deck): a live survey question replaces the clickable MCQ; QUIZ stays as the trainer's recap notes and the LG self-check
+RECAP = ('Which Shot Will Be Hardest to Get from the AI Tools?', ['The extreme close-up on the eyes', 'The over-the-shoulder confrontation', 'The top-down insert of the tin', 'A slow push-in that ends on a face'])

@@ -115,3 +115,77 @@ DEBRIEF = dict(k="cards", t="Lab 6 Debrief and Course Recap: One Change Each", s
              ("Your change", "What Episode 4 does differently, in one sentence.", "flag"),
              ("Your target", "The metric and the figure you will check.", "target")],
       x="Discussion. Each learner states one finding with its evidence, the change it leads to and the target that will show whether it worked. This closes the course content before the assessment.")
+
+# ====================================================================== v2.0 additions (28 Nov 2026): covers, trailer, monetisation
+def _after(lst, title, *specs):
+    i = next(n for n, sp in enumerate(lst) if sp["t"] == title)
+    lst[i + 1:i + 1] = list(specs)
+
+POLL = ("Which Would Make You Pay for Episode 11?",
+        ["A cliffhanger I cannot leave", "A character I need to see win", "A low price per episode", "Nothing: I only watch free"],
+        "Every answer is a design decision: the cliffhanger, making us care, the price and the free teaser. Today's monetisation section covers all four.")
+
+
+_after(A, "The Publishing Pack: Five Things Around the Video",
+ dict(k="covers", t="Covers Win the Tap Before the Story Does",
+      s="On a drama app, viewers choose from a grid of covers. Yours has a second to stand out.",
+      points=[("image", "Two shapes", "A portrait cover for app grids (about 3:4; check the app's spec) and 9:16 for Shorts, Reels and TikTok."),
+              ("bolt", "The loudest moment", "A face mid-reaction, the tin, the flame. Not a smiling group photo."),
+              ("user", "Faces from the sheets", "Attach the character sheets of everyone on the cover, so they match the episode."),
+              ("pen", "A title you can read small", "Big lettered title, high contrast, readable at thumbnail size."),
+              ("layers", "Two extra versions", "Title only, and no title at all: the trailer ends on them.")],
+      tip="Make three covers from three moments and test them. The one with the most taps becomes the series cover.",
+      x="On drama apps, viewers choose what to watch from a grid of covers, so the cover is the first thing that has to work. Make a portrait cover for app grids, about 3:4 (check each app's own spec), and a 9:16 version "
+        "for Shorts, Reels and TikTok. Show the loudest moment, attach the character sheets of everyone on it so the faces match the episode, and letter the title large enough to "
+        "read at thumbnail size. Make a title-only and a no-title version as well, because the trailer ends on them."),
+ dict(k="beats", t="A Trailer That Sells the Series in One Minute",
+      s="A narrator line, then a real line from the episode, then the next narrator line. It ends on the poster.",
+      segs=[("VO", 0, 7), ("LINE", 7, 12), ("VO", 12, 22), ("LINE", 22, 27), ("VO", 27, 39), ("LINE", 39, 45), ("VO", 45, 53), ("POSTER", 53, 60)], total=60,
+      cards_=[("One narrator line per shot", "About ten short lines that tell the story up to the twist, never the ending."),
+              ("Real lines between", "The narrator stops and a line from the episode plays: 'Don't trust Vivian…'"),
+              ("Best moments only", "The hook, the turn and the cliffhanger of the first episodes, under the voice-over."),
+              ("Flash into the poster", "A white flash, then a 5-second motion poster and one line: 'Watch the series.'")],
+      tip="Write the trailer script with the micro-drama-cover-trailer skill: it returns the narrator lines and the shot under each one.",
+      x="A trailer sells the whole series in about a minute. Write about ten short narrator lines, one for each shot, that tell the story up to the twist but never the ending. "
+        "After most narrator lines, let a real line from the episode play. Put the best moments under the voice-over, add music, and end on a white flash into a five-second "
+        "motion poster made from the no-title cover, with one call to watch the series."),
+ dict(k="ladder", t="From Free Teaser to Paid Episodes: Five Ways a Series Earns",
+      s="Grow the audience for free, then charge at the moment they cannot leave. Check each platform's current terms before you rely on it.",
+      steps=[("megaphone", "Free teaser episodes", "Post the first episodes on TikTok, Shorts and Reels as a numbered playlist, each pointing to the next."),
+             ("coins", "Platform payouts", "YouTube Partner Program: 1,000 subscribers and 10M Shorts views in 90 days for Shorts revenue share today."),
+             ("lock", "Paywall at the cliffhanger", "TikTok Series: creators with 10,000+ followers sell collections of up to 80 videos at a price they set. Drama apps free 5 to 10 episodes, then charge coins or VIP."),
+             ("users", "Memberships", "YouTube channel memberships (members-only Shorts must be original), or a creator subscription."),
+             ("briefcase", "Brand series and licensing", "Crocs' series on ReelShort drew 7.8M views in three weeks. Sell or license a season to a drama app.")],
+      src="YouTube Help: YouTube Partner Program; TikTok Series announcement and coverage; drama-app listings; WSJ and Forbes on Crocs. Terms checked 28 Nov 2026",
+      x="A series earns in stages. First, grow the audience for free with teaser episodes posted as a numbered playlist on TikTok, YouTube Shorts and Reels, each pointing to the next. "
+        "Platform payouts come next: today YouTube's Partner Program opens Shorts revenue sharing at 1,000 subscribers and 10 million Shorts views in 90 days, with higher thresholds "
+        "announced from 1 February 2027. Then put a paywall at the cliffhanger: TikTok Series lets creators with 10,000 or more followers sell collections of up to 80 videos at a "
+        "price they choose, and drama apps give away the first 5 to 10 episodes before charging coins or a VIP subscription. Memberships and brand series follow: Crocs' series on "
+        "ReelShort drew 7.8 million views in three weeks. Check each platform's current terms before you plan around them."),
+ dict(k="table", t="A Money Plan for The Kueh Heiress", s="Free where people discover it, paid where they cannot stop. Every row is a plan, not a promise.",
+      head=["Where", "Free", "Paid", "Rule that matters"],
+      body=[("TikTok", "Episodes 1 to 3 in a playlist", "Episodes 4 to 6 as a TikTok Series collection", "10,000+ followers; AI label on"),
+            ("YouTube Shorts", "All six, numbered", "Members-only behind-the-scenes and the recipe film", "Disclose realistic AI content"),
+            ("A drama app", "Episodes 1 to 3", "Episodes 4 to 6 by coins or VIP", "No open upload: pitch or license the series to the app"),
+            ("Ondeh Days", "—", "The commission fee for the series", "Brand rules: the shop is the setting, not the hero"),
+            ("A second brand", "—", "A sponsored season two", "Show the storyboard before they pay for a shot")],
+      colw=[2.0, 3.0, 4.0, 3.1],
+      tip="Before a full season, post two or three versions of Episode 1's opening and keep the one that holds viewers past second 3.",
+      x="A money plan matches each platform to what is free and what is paid. For The Kueh Heiress, the first three episodes stay free where people discover the series, the "
+        "later episodes sit behind TikTok Series or a drama app's coins, YouTube members get extra material, and the brand pays for the commission. Before investing in a season, "
+        "test two or three openings of Episode 1 and keep the one that holds viewers past the third second."))
+
+QUIZ = [
+ ("An episode has 15,000 views, 600 likes, 120 comments and 30 shares. What is its engagement rate?",
+  ["0.5%", "4%", "5%", "50%"], 2,
+  "(600 + 120 + 30) / 15,000 = 750 / 15,000 = 5%. Engagement counts likes, comments and shares against views."),
+ ("What should a series cover show?",
+  ["A smiling group photo of the cast", "The loudest moment, with a title you can read at thumbnail size", "The shop's logo", "A blank frame and the episode number"], 1,
+  "Covers win the tap before the story does: a face mid-reaction or the key prop, faces matching the sheets, and a big lettered title."),
+ ("Where does a paid series put its paywall?",
+  ["Before Episode 1", "At a cliffhanger, after the free episodes have hooked the viewer", "In the middle of a scene", "Only after the finale"], 1,
+  "Free episodes build the habit and the question. The paywall goes where the viewer most needs the answer."),
+]
+
+# v2.0 recap poll (house rule, v59 reference deck): a live survey question replaces the clickable MCQ; QUIZ stays as the trainer's recap notes and the LG self-check
+RECAP = ('Where Will You Put the Paywall for Your Series?', ['After episode 3', 'After episode 5', 'After episode 10', 'No paywall: a brand pays'])

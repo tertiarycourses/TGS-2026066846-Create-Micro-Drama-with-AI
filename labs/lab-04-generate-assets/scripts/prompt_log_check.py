@@ -12,7 +12,7 @@ by = defaultdict(list)
 for r in work: by[r["shot"].strip()].append(r)
 refined = [s for s, rs in by.items() if len(rs) >= 2]
 checks = [
- ("a character sheet and at least 3 video shots are logged", any("char" in s.lower() for s in by) and len({r["shot"] for r in video}) >= 3),
+ ("a character sheet and at least 3 video shots are logged", any("char" in s.lower() or ("sheet" in s.lower() and any("character" in (r.get("prompt") or "").lower() for r in rs)) for s, rs in by.items()) and len({r["shot"] for r in video}) >= 3),
  ("every video prompt names shot type, subject, action, lighting and style", bool(video) and all(all(p in r["prompt"].upper() for p in PARTS) for r in video)),
  ("every video prompt asks for vertical 9:16", bool(video) and all("9:16" in r["prompt"] for r in video)),
  ("at least one shot has two or more versions", bool(refined)),

@@ -101,3 +101,81 @@ DEBRIEF = dict(k="cards", t="Lab 5 Debrief: Screening and Peer Critique", s="Two
              ("Which join showed?", "Name one cut where two shots did not belong together.", "eyecheck"),
              ("What would you cut?", "One shot or one line the episode does not need.", "pen")],
       x="Discussion. Screen two rough cuts. The class names the second where attention dropped, one join that showed and one shot or line to remove. The editor notes the feedback without defending the cut.")
+
+# ====================================================================== v2.0 additions (28 Nov 2026): cinematic finishing, three ways to edit
+def _after(lst, title, *specs):
+    i = next(n for n, sp in enumerate(lst) if sp["t"] == title)
+    lst[i + 1:i + 1] = list(specs)
+
+POLL = ("The Last Shot Is Mei Lin's Face. How Do You End the Episode?",
+        ["Fade slowly to black", "Freeze the frame and drain the colour", "Cut straight to the end card", "Let the clip play out"],
+        "There is no single right answer, but the freeze-frame in black and white is the micro drama signature: it stops time at the question.")
+
+_after(B, "Colour, Captions and Titles: One Look from First Frame to End Card",
+ dict(k="cards", t="Cinematic Effects That Each Do One Job", s="Every effect here earns its place by telling the viewer something. Skip any that do not.", cols=3,
+      items=[("Freeze and drain the colour", "Stop the last frame on the reaction face and pull it to black and white. Time stops on the question.", "pause"),
+             ("White flash into a flashback", "A white flash in and out, with a soft dreamy look in between, says 'the past' without a caption.", "history"),
+             ("Name card at first sight", "Each character's name on screen the first time we meet them, never again.", "user"),
+             ("Push-in in the edit", "Scale a held shot from 100% to 108% so a still moment keeps moving.", "target"),
+             ("Silence before the reveal", "Drop the music a beat before the line that matters. The ear leans in.", "megaphone"),
+             ("Speed ramp on the turn", "Slow the frame as the new information lands, then snap back to speed.", "gauge")],
+      tip="Captions sit above the app buttons. Most people watch with the sound off, so the captions carry the story.",
+      x="Cinematic effects are worth adding when each one tells the viewer something. Freeze the last frame on the reaction face and drain the colour, so time stops on the question. "
+        "Use a white flash in and out of a flashback, with a soft dreamy look between, so the viewer knows it is the past. Put each character's name on screen the first time we meet them. "
+        "Push in on a held shot in the edit, drop the music a beat before a reveal, and slow the picture as the turn lands."),
+ dict(k="video", t="A Full Episode Assembled: Hook, Flashback, Captions, Music", url="https://youtu.be/HpSCjCTPKqQ",
+      s="A six-clip episode built around a slap, a flashback and a will reading, finished in CapCut.",
+      points=[("Hook first, reason later", "The slap opens the episode; the flashback explains it."),
+              ("A dreamy flashback", "A soft look and a white flash in and out mark the jump back in time."),
+              ("Clips that continue", "Each clip starts from the last frame of the one before, so the room never jumps."),
+              ("Captions, name cards, music", "Added last in CapCut, with sound effects on the actions.")],
+      tip="Finish in this order: picture, flashback look, captions, name cards, music, sound effects. Each pass is checked before the next.",
+      src="Roboverse, 'How to Start Making AI Micro Dramas Before 2027 (Full Guide)', YouTube, 15 Nov 2026 (sponsored by OpenArt)",
+      x="A six-clip episode shows the finishing order. It opens on the slap, cuts back to a narrated flashback, then plays the will reading and its twists as one continuous scene "
+        "by starting each clip from the last frame of the one before. The edit adds a dreamy look and white flashes around the flashback, then captions, name cards, music and "
+        "sound effects. The method works in any editor."))
+
+_after(DEMO1, "The Trainer's Edit Decision List for Episode 1",
+ dict(k="table", t="Three Ways to Edit the Same Episode", s="Pick by how much you want to do by hand. The Practical Exam asks for a timeline screenshot, so finish in a timeline.",
+      head=["Route", "What you do", "Best for"],
+      body=[("CapCut, by hand", "Import the clips, cut on the 9:16 timeline, add captions, mix and export", "Full control; the route the labs teach and the exam shows"),
+            ("LahLah Video, handed off by Claude", "Claude's skill writes lahlah-edit.json; every shot lands on the timeline in order, with captions and music", "A fast first assembly you then polish by hand; Claude can drive it through its MCP server"),
+            ("Entirely in Claude", "Higgsfield's editing workflows, or Claude running ffmpeg: describe the change in plain words", "Fixes and versions at speed; you still check every cut")],
+      colw=[3.0, 5.4, 3.7],
+      tip="Whatever the route, the edit decision list records every cut and its reason. The checker reads the list, not the tool.",
+      x="Three routes lead to the same episode. In CapCut you build the timeline by hand, which gives full control and is the route the labs teach. In LahLah Video, the course's free "
+        "editor, the micro-drama-edit skill writes a hand-off file and every shot lands on the timeline in order, ready to polish; Claude can also drive LahLah Video directly. "
+        "Or stay entirely in Claude, which edits through Higgsfield's editing workflows or ffmpeg from plain-language instructions. In every route, you check each cut."),
+ dict(k="shot", t="LahLah Video: Claude's Edit Lands on a Real Timeline", path="lahlah-video-editor.png",
+      s="A free, CapCut-style editor for Mac and Windows. Open Claude's hand-off and polish.",
+      steps=[("Open the hand-off", "File → Open edit… → lahlah-edit.json. Every shot lands in order on a 9:16 canvas."),
+             ("Polish by hand", "Trim, split with S, freeze frame, transitions, captions and music tracks."),
+             ("Or let Claude drive", "With its MCP server connected, say 'split here' or 'freeze the last frame'."),
+             ("Export for TikTok", "1080x1920 MP4. Or hand the clips and captions to CapCut.")],
+      label="LahLah Video · github.com/alfredang/LahLahVideo",
+      x="LahLah Video is a free CapCut-style editor for Mac and Windows that accepts the hand-off file written by Claude. Open it and every shot lands on the timeline in order with "
+        "its transition, on-screen text, captions and music. Polish by hand, or connect its MCP server so Claude can make the edits you describe, then export a 1080x1920 file."))
+
+_after(B, "Sound Design: Four Layers, Mixed in This Order",
+ dict(k="rows", t="Fix Only What Is Broken", dark=True, s="A clip with two bad seconds is not a bad clip. Keep what works.",
+      items=[("search", "Name the exact seconds", "'From 0:14 to 0:16 the receptionist stops talking for no reason.'"),
+             ("chat", "Describe the fix in plain words", "'Add a clear head shake from Daniel just before she stops.' Claude edits that clip only."),
+             ("video", "Remake a short shot, not the scene", "Two wrong seconds become a new four-second shot cut into the edit."),
+             ("check", "Compare before and after", "Play both takes side by side. Keep the better one and log the change.")],
+      x="When a clip has a mistake, fix only the mistake. Name the exact seconds, describe the fix in plain words, and regenerate a short new shot for those seconds rather than the "
+        "whole scene. Compare the two versions side by side, keep the better one and log the change. Everything that already works stays as it is."))
+
+QUIZ = [
+ ("How do you tell the viewer a scene is a flashback, with no caption?",
+  ["Turn the volume up", "A white flash in and out, with a soft dreamy look between", "Play it in reverse", "Make it horizontal"], 1,
+  "The flash and the change of look say 'the past' instantly, and the second flash brings the viewer back."),
+ ("When does a character's name card appear?",
+  ["In every scene they are in", "The first time we meet them, and never again", "Only in the trailer", "At the end of the episode"], 1,
+  "A name card helps the viewer once. Repeating it clutters the frame and slows the episode."),
+ ("Two seconds of a 15-second clip are wrong. What do you do?",
+  ["Regenerate the whole scene", "Remake a short new shot for those seconds and cut it in", "Leave it: viewers will not notice", "Delete the clip"], 1,
+  "Fix only what is broken. It costs less and keeps everything that already works."),
+]
+
+# v2.0 recap poll (house rule, v59 reference deck): a live survey question replaces the clickable MCQ; QUIZ stays as the trainer's recap notes and the LG self-check
+RECAP = ('Which Finishing Touch Did Your Episode 1 Use?', ['Freeze-frame in black and white', 'White flash into a flashback', 'Name cards at first sight', 'Silence before the reveal'])
