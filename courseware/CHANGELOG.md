@@ -1,5 +1,13 @@
 # Changelog: Create Micro Drama with AI (TGS-2026066846)
 
+## v3.0 · 24 December 2026
+- The path is now LahLah Drama (plan) → Higgsfield (film) → LahLah Video (edit) → MP4, YouTube, TikTok or Instagram. Screenshots of both apps in Topics 1 to 6; the clips move between the apps with one button.
+- New teaching: what viewers stream, twelve genres (what each promises, opens on, ends on and should avoid), one opening told in four genres, what each genre asks you to film; choosing a main genre and a spice; what each of six episodes is for; nine episode habits and six episode problems; the five levels from series to prompt; good practice for scenes, storyboards, shots and prompts; five shot patterns; eyelines.
+- Every lab: a prompt demonstration on The Last Cup (the finished sample in LahLah Drama), then a challenge in which the learner writes their own prompt for The Kueh Heiress, captures the result and keeps the video.
+- Assessment v2.0 (course owner's request): Practical Exam Task 3 asks for the candidate's own prompt with its Prompt Log and clip; Task 4 for the timeline with their own cutaway. Both videos are uploaded. The seven Written Exam questions are unchanged. FG and AP v3.
+- CapCut and Claude stay as second choices for the edit. The `lahlah-drama` skill is rewritten for the installed app; `micro-drama-edit` starts with LahLah Video.
+- Papers, page 2: house instructions, with the allowed open-book materials named on each paper and the rule that no AI assistant may be used. The WA answer key shows the working behind the Question 7 evidence.
+
 ## v2.0 · 28 November 2026
 Revamp in the house pitch design of TGS-2023037472 (Business Innovation with Agentic AI and AI Agents).
 - Deck `Create Micro Drama with AI-v2.0.pptx` (209 slides): topic openers with a pitch and the LO, a clickable course map (132 internal links), a room poll and a quote per topic, and a clickable three-question knowledge check per topic.

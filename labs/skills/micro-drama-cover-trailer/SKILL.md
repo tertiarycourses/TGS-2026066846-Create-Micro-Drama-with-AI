@@ -50,7 +50,7 @@ The trailer tells the whole story up to the big reveal, then stops. It switches 
 
 Trailer prompt for Claude:
 ```text
-Write a 75-second trailer voice-over for The Kueh Heiress, using episodes 1 to 3.
+Write a 60-second trailer voice-over for The Kueh Heiress, using episodes 1 to 3.
 Return a table: line_no, narrator_line (12 words or fewer), real_line_after (an exact line from the scripts, or blank), shot_under_it (episode and shot number).
 Rules: 10 narrator lines; tell the story up to the biggest reveal and stop before its answer; at least 5 real lines from the episodes; the last line is a call to watch the series; no spoilers past episode 3.
 SCRIPTS: [paste]   SHOT LISTS: [paste]

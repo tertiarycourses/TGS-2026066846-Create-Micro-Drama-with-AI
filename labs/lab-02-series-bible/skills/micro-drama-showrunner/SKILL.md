@@ -48,7 +48,7 @@ When the user types "make episode N":
 5. **Price** (higgsfield-video): quote every clip with the cost tools and show one line per clip plus the total.
 6. **STOP 2 - money.** Ask: "Make the clips for about N credits?" Generate nothing until the user says yes in this conversation. A changed plan needs a new quote and a new yes.
 7. **Video** (higgsfield-video): 480p drafts first, then the final resolution for approved clips. Log every version in `prompt-log.csv`.
-8. **Edit** (micro-drama-edit): assemble, finish and export `kueh-heiress-ep1.mp4` (1080x1920). Write `lahlah-edit.json` and `edit-decision-list.csv`.
+8. **Edit** (micro-drama-edit, Route A in LahLah Video): assemble, finish and export `kueh-heiress-ep1.mp4` (1080x1920). Write `lahlah-edit.json` and `edit-decision-list.csv`.
 9. **Update `show-notes.md`**: what happened, who knows what, who holds which prop, open questions. List the few sounds the user still adds by hand.
 10. **Publish** (micro-drama-publish) when the user approves the cut. Covers and the trailer (micro-drama-cover-trailer) come once the first episodes exist.
 
@@ -129,6 +129,6 @@ A failing check is fixed before the next step starts.
 | Edit and export | micro-drama-edit |
 | Covers and trailer | micro-drama-cover-trailer |
 | Release, money, analytics | micro-drama-publish |
-| The whole pipeline in one local app | lahlah-drama |
+| The plan on your own computer, with a check on every page | lahlah-drama |
 
 With the Higgsfield connector, Higgsfield's own `/short-drama` workflow can also make one whole episode in a single chat. Use it when the user wants Higgsfield to stage everything. Keep this folder and the show notes either way.

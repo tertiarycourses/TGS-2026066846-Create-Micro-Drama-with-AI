@@ -9,10 +9,10 @@ Nine Claude skills that carry the course method into your own work: write the st
 | `higgsfield-storyboard` | The nine-column shot list, camera angles and moves, one cheap still per shot, the board page, review before any video | Lab 3 |
 | `higgsfield-reference-sheets` | Character sheets (front with the head left out, back, face close-up on grey), looks, prop sheets with every state, empty location plates | Lab 4 |
 | `higgsfield-video` | Seedance 2.5 clips with five-part prompts plus cast, exact lines and voice cards; drafts before finals; fix only what is broken; Prompt Log; the lahlah-edit.json hand-off | Lab 4 |
-| `micro-drama-edit` | CapCut, LahLah Video (Claude can drive it) or all in Claude; the cinematic finish: freeze-frame cliffhanger, name cards, captions above the buttons, white-flash flashbacks, music under the voices | Lab 5 |
+| `micro-drama-edit` | LahLah Video (Claude can drive it), CapCut or all in Claude; the cinematic finish: freeze-frame cliffhanger, name cards, captions above the buttons, white-flash flashbacks, music under the voices | Lab 5 |
 | `micro-drama-cover-trailer` | Covers in 3:4 and 9:16 (with and without the title) and a 60 to 90 second trailer that ends on a motion poster | Lab 6 |
 | `micro-drama-publish` | Release plan, the AI label, free teaser then paid, the publishing pack, reading retention and deciding the next change | Lab 6 |
-| `lahlah-drama` | The whole pipeline in the LahLah Drama app on your own computer, with mock providers when you have no credits | Labs 2 to 5 (no-credit path) |
+| `lahlah-drama` | Plan the series in the LahLah Drama app, save the prompts and pictures for filming, add the clips back and send the episode to LahLah Video | Labs 2 to 5 |
 
 Every skill writes the course's own CSV files with the course headers, so the lab checkers in each lab's `scripts/` folder still apply.
 

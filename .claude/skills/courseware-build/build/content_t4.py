@@ -32,7 +32,7 @@ A = [
       tip="A good prompt reads like a row of your shot list, because it is one.",
       x="Compare two prompts for the same shot. The vague prompt leaves framing, light, expression and even the number of people to the model. The five-part prompt fixes each of them, "
         "and it reads like a row of the shot list. That is the point of yesterday's planning: the shot list is the prompt, written early."),
- dict(k="flow", t="One Face Across Six Shots: the Character Sheet Method", s="Most AI micro dramas break here. Four habits hold a character together.",
+ dict(k="flow", t="One Face Across Every Shot: the Character Sheet Method", s="Most AI micro dramas break here. Five habits hold a character together.",
       steps=[("user", "Generate one sheet", "Front without the head, back and a face close-up, one outfit, plain grey."),
              ("image", "Attach it every time", "Use it as the reference or start image for every shot of that character."),
              ("hash", "Repeat four identity words", "Low ponytail, blue shirt, rolled sleeves, silver watch. Never reword them."),
@@ -137,7 +137,7 @@ POLL = ("Mei Lin's Face Changes Between Shot 2 and Shot 3. What Do Viewers Do?",
         ["Nothing. Nobody notices", "They notice, but keep watching", "They stop believing and swipe", "They comment 'AI' and keep watching"],
         "Faces changing between scenes is one of the biggest problems in AI micro drama. Today's first fix is the character sheet.")
 
-_after(A, "One Face Across Six Shots: the Character Sheet Method",
+_after(A, "One Face Across Every Shot: the Character Sheet Method",
  dict(k="charsheet", t="The Character Sheet: Front Without the Head, Back, Face Close-Up",
       s="One image per character, on plain grey. The video model takes the outfit from the body and the face from one place only.",
       notes_=[("Leave the head off the front", "If two panels show a face, the model may use one in one shot and the other in the next. One face reference, one face."),
@@ -175,7 +175,7 @@ _after(B, "Voice, Dialogue and Sound: Generate What the Ear Expects",
         "the references in the order they are attached, the cast closed with 'and nobody else', one camera move with a lens, the exact dialogue with when it ends, the character's "
         "voice card adjusted for the emotion, and one film look repeated in every prompt of the series so every shot looks like the same show."),
  dict(k="video", t="Claude Plans, Higgsfield Shoots: One Chat From Story to Episode", url="https://youtu.be/pZHpPONR-Cw",
-      s="With the Higgsfield connector, Claude builds a 90-second episode in one conversation. Your taste still decides what is kept.",
+      s="With the Higgsfield connector, Claude can build an episode in one conversation. Your taste still decides what is kept.",
       points=[("Connect once", "Claude → Connectors → add Higgsfield, sign in, approve. Claude can now call every Higgsfield model."),
               ("Plan, then approve", "Claude writes the clip-by-clip plan and asks before it spends any credit."),
               ("Fewer, longer takes", "Too many short clips feel disconnected; extend each clip so scenes flow."),
@@ -196,18 +196,6 @@ _after(B, "Voice, Dialogue and Sound: Generate What the Ear Expects",
         "storyboard review, where every face is checked against the sheets while fixing costs cents, and the price check, where Claude shows the cost of the clips and waits for "
         "your approval. Generate the first 30 seconds as a test, use 480p drafts, and upscale only the takes you keep."))
 
-_after(DEMO2, "One Voice Line, One Room Tone and the Disclosure Row",
- dict(k="shot", t="LahLah Drama: the Whole Pipeline in One App, With the Course's Rules", path="lahlah-drama-season.png",
-      s="The free companion app checks every step against the course rules and writes the Prompt Log for you.",
-      steps=[("Bible and season", "Logline, characters, six episodes; stakes that fall are flagged as you type."),
-             ("Beats, script, shots", "Hook by second 3, 90 words a minute, one action per shot."),
-             ("Prompts and log", "Five-part prompts with the identity words added by code; every version logged."),
-             ("Export pack", "Course CSVs, captions, a rough cut and lahlah-edit.json for LahLah Video.")],
-      label="LahLah Drama · the Season planner for The Kueh Heiress · mock providers need no key and no credits",
-      x="LahLah Drama is the course's companion app. It runs on your own computer and takes a series from a one-sentence premise to a rough-cut pack, episode after episode, "
-        "with the course's rules checked at every step. Its mock providers run the whole pipeline with no key and no credits; with the Higgsfield command-line tool and paid "
-        "generation switched on, it sends the same five-part prompts to Higgsfield and shows the cost first."))
-
 QUIZ = [
  ("Why does the front panel of a character sheet have no head?",
   ["To save credits", "So the model has only one face to copy: the close-up", "Because heads are hard to generate", "To leave room for the name"], 1,
@@ -222,3 +210,7 @@ QUIZ = [
 
 # v2.0 recap poll (house rule, v59 reference deck): a live survey question replaces the clickable MCQ; QUIZ stays as the trainer's recap notes and the LG self-check
 RECAP = ('What Broke First When You Generated Your Shots?', ['The face changed between shots', 'The prop changed state', 'The voice did not fit the character', 'A stranger walked into the frame'])
+
+# ====================================================================== v3.0 (24 Dec 2026): genres, good practice, app demonstrations, prompt demos
+import content_v3
+content_v3.extend(4, globals())

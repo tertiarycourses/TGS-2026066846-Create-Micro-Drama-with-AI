@@ -1,18 +1,18 @@
 ---
 name: micro-drama-edit
-description: Edits a vertical micro drama episode from its generated clips into a finished 1080x1920 episode - by hand in CapCut, in LahLah Video from a lahlah-edit.json hand-off that Claude can drive through its MCP server, or entirely in Claude with Higgsfield's editing tools or ffmpeg - and applies the cinematic finish (hook by second 3, freeze-frame black-and-white cliffhanger, name cards, captions above the app buttons, white-flash flashbacks, music under the voices). Use for "edit episode 1", "cut the clips together", "add captions", "freeze the last frame", "make it look like a real show", "open the hand-off in LahLah Video", or Lab 5 of Create Micro Drama with AI. Writes edit-decision-list.csv in the course format.
+description: Edits a vertical micro drama episode from its generated clips into a finished 1080x1920 episode - in LahLah Video (one button from LahLah Drama, or a lahlah-edit.json hand-off that Claude can drive through its MCP server), by hand in CapCut, or entirely in Claude with Higgsfield's editing tools or ffmpeg - and applies the cinematic finish (hook by second 3, freeze-frame black-and-white cliffhanger, name cards, captions above the app buttons, white-flash flashbacks, music under the voices). Use for "edit episode 1", "cut the clips together", "add captions", "freeze the last frame", "make it look like a real show", "open the hand-off in LahLah Video", or Lab 5 of Create Micro Drama with AI. Writes edit-decision-list.csv in the course format.
 ---
 
 # Micro drama edit
 
-Six separate clips become one episode when the cuts, the sound and the look agree. Choose a route, then apply the same finishing recipe.
+Separate clips become one episode when the cuts, the sound and the look agree. Choose a route, then apply the same finishing recipe.
 
 ## Choose the route
 
 | Route | Who drives | Best for | Practical Exam |
 |---|---|---|---|
-| A. CapCut by hand | you | learning the craft; the assessed timeline | Task 4 asks for a screenshot of YOUR editing timeline with the episode in the preview: use A or B |
-| B. LahLah Video | you, or Claude through its MCP server | a CapCut-style timeline that opens Claude's hand-off in one step | the LahLah Video timeline counts as your editing timeline |
+| A. LahLah Video (the course route) | you, or Claude through its MCP server | LahLah Drama sends the clips, captions and end card to the timeline in one press | Task 4 asks for a screenshot of YOUR editing timeline with the episode in the preview: use A or B |
+| B. CapCut by hand | you | a good second choice if you know CapCut or cannot install LahLah Video | the CapCut timeline counts as your editing timeline |
 | C. All in Claude | Claude | a fast rough cut or a daily show; Higgsfield editing tools or local ffmpeg | finish or screenshot it in A or B for the exam |
 
 ## The cinematic finishing recipe
@@ -29,7 +29,19 @@ Details, timings and settings are in `references/cinematic-finishing.md`.
 8. **The cliffhanger ending**: freeze the last frame on the reaction face, pull the colour out (black and white), hold 1.5 to 2 s, then the end card typed in the editor: "EP 2 · TOMORROW 8PM".
 9. **Export** 1080x1920, 30 fps, MP4 (H.264, AAC). Watch it on a phone held upright before anyone else sees it.
 
-## Route A: CapCut by hand
+## Route A: LahLah Video
+
+1. Open LahLah Video and switch on Settings, API, Allow API control (once). In LahLah Drama press Export, add your clips in step 3, then press **Open episode 1 in LahLah Video**. Every shot lands on the timeline in order, with the captions from the script and the end card.
+2. No LahLah Drama? `higgsfield-video` writes `lahlah-edit.json` (schema `lahlah-edit/1`) next to the clips. In LahLah Video use File > Open edit... and choose it.
+   Then edit: drag a clip's edge to trim, press S to split, right-click a clip for a freeze frame, and give the last shot the Noir look.
+3. Optional: with the LahLah Video MCP server connected, Claude drives the edit while you watch. Tools: `status` (call first), `open_handoff` (path to lahlah-edit.json), `add_clips`, `run_command` (plain-English edits from the command bar list, such as "go to 52 seconds", "split here", "make it black and white", "add crossfade", "add text 'MEI LIN' at 3 seconds"; type `help` in the app for the full list - the freeze frame itself is a timeline action, right-click the clip), `get_timeline`, `set_captions` (SRT or a list), `snapshot` (check a frame exactly as it will export), `export` (preset `tiktok` or `youtube_shorts`) and `export_status`, `save_project`.
+   - Claude Code: `claude mcp add lahlah-video -- npx -y https://github.com/alfredang/LahLahVideo/releases/latest/download/lahlah-video-mcp.tgz`
+   - Claude Desktop: install the `lahlah-video.mcpb` extension from the LahLah Video releases page.
+   - In the app: Settings > API > Allow API control must be on.
+4. Check frames with `snapshot` at the hook (t = 1), each name card, and the last frame. Then `export(preset: "tiktok", resolution: "1080p")` and poll `export_status` until done.
+5. "Prefer CapCut?" LahLah Video has a button that hands the trimmed clips and a captions file to CapCut.
+
+## Route B: CapCut by hand
 
 1. New project, ratio 9:16. Import `clips/`, `audio/` and the stills. Drop shots in shot-list order.
 2. Trim to the beat sheet; cut on action. Log every cut in `edit-decision-list.csv` as you go.
@@ -39,17 +51,6 @@ Details, timings and settings are in `references/cinematic-finishing.md`.
 6. Last shot: freeze frame on the face, Adjust > Saturation all the way down, 2 s, then the typed end card.
 7. Audio: voices, room tone, SFX, music under the voices.
 8. Export 1080p, 30 fps, MP4. Screenshot the timeline with the episode in the preview (Practical Exam Task 4).
-
-## Route B: LahLah Video from the hand-off
-
-1. `higgsfield-video` writes `lahlah-edit.json` (schema `lahlah-edit/1`) next to the clips.
-2. Open it: File > Open edit..., or drag it onto the window. Every shot lands on the timeline in order with its trims, transitions, captions and music.
-3. With the LahLah Video MCP server connected, Claude drives the edit while you watch. Tools: `status` (call first), `open_handoff` (path to lahlah-edit.json), `add_clips`, `run_command` (plain-English edits from the command bar list, such as "go to 52 seconds", "split here", "make it black and white", "add crossfade", "add text 'MEI LIN' at 3 seconds"; type `help` in the app for the full list - the freeze frame itself is a timeline action, right-click the clip), `get_timeline`, `set_captions` (SRT or a list), `snapshot` (check a frame exactly as it will export), `export` (preset `tiktok` or `youtube_shorts`) and `export_status`, `save_project`.
-   - Claude Code: `claude mcp add lahlah-video -- npx -y https://github.com/alfredang/LahLahVideo/releases/latest/download/lahlah-video-mcp.tgz`
-   - Claude Desktop: install the `lahlah-video.mcpb` extension from the LahLah Video releases page.
-   - In the app: Settings > API > Allow API control must be on.
-4. Check frames with `snapshot` at the hook (t = 1), each name card, and the last frame. Then `export(preset: "tiktok", resolution: "1080p")` and poll `export_status` until done.
-5. "Prefer CapCut?" LahLah Video has a button that hands the trimmed clips and a captions file to CapCut.
 
 ## Route C: entirely in Claude
 

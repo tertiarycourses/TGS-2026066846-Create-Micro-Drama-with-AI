@@ -74,7 +74,7 @@ REFERENCES: image 1 = MeiLinSheet, image 2 = TinSheet (state: open, one card mis
 ### Without credits (no-credit mode)
 
 - Write the board as text only (a description per frame), or
-- Run LahLah Drama with the mock providers (lahlah-drama skill): it draws placeholder stills with the shot number and safe-zone bands, which is enough to check framing and timing, or
+- In LahLah Drama open Storyboard and press Generate storyboard with the practice writer (lahlah-drama skill): one panel for every shot, which is enough to check order, framing and timing, or
 - Sketch six 9:16 boxes on paper. Stick figures are fine.
 
 ## 4. storyboard.csv and the board page
