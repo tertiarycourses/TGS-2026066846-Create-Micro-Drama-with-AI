@@ -9,7 +9,7 @@ Write, generate, edit and analyse a vertical micro drama episode in two days: a 
 | Duration | 2 days, 16 hours including 2 hours of assessment (Day 1: 9:00 am to 5:00 pm; Day 2: 9:00 am to 7:00 pm) |
 | Registration | [View course details and register](https://www.tertiarycourses.com.sg/casl-create-micro-drama-with-ai.html) |
 | Funding | Up to 70% course-fee funding (up to 50% baseline; up to 70% for Singapore Citizens aged 40 and above and for SME-sponsored employees). Eligibility and terms apply. |
-| Courseware | v3.0 · 24 December 2026 |
+| Courseware | v3.1 · 25 December 2026 |
 
 [Open the lab steps and copyable prompts](https://tertiarycourses.github.io/TGS-2026066846-Create-Micro-Drama-with-AI/prompts/index.html) · [Download the course ZIP](https://github.com/tertiarycourses/TGS-2026066846-Create-Micro-Drama-with-AI/archive/refs/heads/main.zip)
 
@@ -79,7 +79,7 @@ Nine skills carry the course method into Claude: `micro-drama-showrunner`, `micr
 
 | Material | Files |
 |---|---|
-| Slide deck | [PPTX](courseware/Create%20Micro%20Drama%20with%20AI-v3.0.pptx) · [PDF](courseware/Create%20Micro%20Drama%20with%20AI-v3.0.pdf) |
+| Slide deck | [PPTX](courseware/Create%20Micro%20Drama%20with%20AI-v3.1.pptx) · [PDF](courseware/Create%20Micro%20Drama%20with%20AI-v3.1.pdf) |
 | Learner Guide | [DOCX](courseware/LG-Create%20Micro%20Drama%20with%20AI.docx) · [PDF](courseware/LG-Create%20Micro%20Drama%20with%20AI.pdf) · [Markdown](LG-Create%20Micro%20Drama%20with%20AI.md) |
 | Lesson Plan | [DOCX](courseware/LP-Create%20Micro%20Drama%20with%20AI.docx) · [PDF](courseware/LP-Create%20Micro%20Drama%20with%20AI.pdf) |
 | Labs | [labs/](labs/) · [Lab Prompts page](prompts/index.html) · [Claude skills](labs/skills/) · [Trainer reference examples](labs/trainer-reference/) |
