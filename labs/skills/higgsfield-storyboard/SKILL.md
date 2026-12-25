@@ -61,7 +61,7 @@ SUBJECT: Mei Lin from the attached sheet (low ponytail, pale blue office shirt, 
 ACTION: she looks from the sale notice to the open biscuit tin.
 LIGHTING: one warm bulb above the counter, teal street light through the shutter.
 STYLE: [paste look.md]. No readable text.
-REFERENCES: image 1 = MeiLinSheet, image 2 = TinSheet (state: open, one card missing), image 3 = ShopNight, image 4 = the frame for shot 5.
+REFERENCES: image 1 = MeiLinSheet, image 2 = ShopNight, image 3 = TinSheet (state: open, one card missing), image 4 = the frame for shot 5.
 ```
 
 ### With the Higgsfield connector (Claude + MCP)

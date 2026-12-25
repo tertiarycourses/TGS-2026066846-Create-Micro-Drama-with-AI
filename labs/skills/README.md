@@ -7,7 +7,7 @@ Nine Claude skills that carry the course method into your own work: write the st
 | `micro-drama-showrunner` | Runs the show: the show folder, the continuity notes, "make episode N" every day, and two hard stops (storyboard review, price approval) | all |
 | `micro-drama-story` | Logline, tropes, three characters with a signature detail and a voice card, the six-episode arc, hook / context / escalation / cliffhanger, the five story rules check | Lab 2, Lab 3 |
 | `higgsfield-storyboard` | The nine-column shot list, camera angles and moves, one cheap still per shot, the board page, review before any video | Lab 3 |
-| `higgsfield-reference-sheets` | Character sheets (front with the head left out, back, face close-up on grey), looks, prop sheets with every state, empty location plates | Lab 4 |
+| `higgsfield-reference-sheets` | Character sheets (front with the head left out, back, face close-up on grey), looks, prop sheets with every state, empty location plates | Lab 3 |
 | `higgsfield-video` | Seedance 2.5 clips with five-part prompts plus cast, exact lines and voice cards; drafts before finals; fix only what is broken; Prompt Log; the lahlah-edit.json hand-off | Lab 4 |
 | `micro-drama-edit` | LahLah Video (Claude can drive it), CapCut or all in Claude; the cinematic finish: freeze-frame cliffhanger, name cards, captions above the buttons, white-flash flashbacks, music under the voices | Lab 5 |
 | `micro-drama-cover-trailer` | Covers in 3:4 and 9:16 (with and without the title) and a 60 to 90 second trailer that ends on a motion poster | Lab 6 |

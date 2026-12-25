@@ -7,7 +7,7 @@ description: Helps the user plan a vertical micro drama in LahLah Drama, the fre
 
 LahLah Drama runs on the user's own computer. It holds the whole series in one place, checks each page against the course rules, and passes the work on: prompts and pictures to the video tool, finished clips to LahLah Video.
 
-Source: github.com/alfredang/LahLahDrama (README, 24 Dec 2026).
+Source: github.com/alfredang/LahLahDrama (README, 25 Dec 2026).
 
 ## Install
 
@@ -31,18 +31,21 @@ The installers are not signed. On a Mac: System Settings, Privacy & Security, sc
 | Shots | Import `shot-list.csv` | One person and one action per shot; 10 seconds at most; readable text is typed in the editor |
 | Storyboard | Press Generate storyboard with the practice writer | One panel for every shot |
 | Prompts | Press Rebuild from the shot list, then change one part at a time | The same look words in every prompt; every version kept in the Prompt Log |
-| Export | Save the ZIP, film, add the clips, open LahLah Video | How many clips are in, for example "4 of 4" |
+| Character Set, Location Set | Approve one reference picture for every person and every place | Everybody and every place in the shot list has a picture |
+| Pre-Production check | Read the six lines, then press Download the Pre-Production Pack (PDF) | Story, script, shot list, both picture sets and prompts |
+| Film the shots | Download everything for Higgsfield, film, add the clips | How many clips are in, for example "4 of 7" |
+| Edit and publish | Open the episode in LahLah Video | Clips, captions and typed cards arrive in order |
 
 Set **Writer** to **Practice (no AI)** when the user has their own text. It costs nothing. Its sample drafts are placeholders: the user rewrites them before they count as lab evidence.
 
 ## From prompts to finished clips on Higgsfield
 
-1. Export, step 2: stay on Meta Muse and press **Save the Muse ZIP**. The button is named after Muse, but the prompts and pictures inside work in Higgsfield too.
-2. Unzip it. `ep01/prompts.txt` has one block per clip: the file name to save under, the length, the pictures to attach, and the prompt.
+1. Open **Film the shots**, under 2 Production. In step 2 choose **Higgsfield** and press **Download everything for Higgsfield**.
+2. Unzip it. `prompts-ep01.txt` has one block per shot: the file name to save under, the length, the pictures to attach, and the prompt.
 3. Film each block with **higgsfield-video** (Claude with the Higgsfield connector), or paste it into higgsfield.ai. Show the price and wait for a yes before anything is generated.
 4. Save each clip under the name in its block, such as `ep01-shot-01.mp4`.
-5. Export, step 3: **Choose clips**, select them all, set **Made with** to **Another tool**, press **Add clips**. Write "Higgsfield" in the tool column of the Prompt Log.
-6. Export, step 4: **Open episode 1 in LahLah Video**. LahLah Video must be open, with Settings, API, Allow API control switched on. If the two do not connect, use File > Open edit... in LahLah Video and choose `lahlah-edit.json` from the episode's export folder.
+5. Film the shots, step 3: **Choose clips**, select them all, set **Made with** to **Higgsfield**, then press **Add clips**.
+6. Open **Edit and publish**, under 3 Post-Production, and press **Open episode 1 in LahLah Video**. LahLah Video must be open, with Settings, API, Allow API control switched on. If the two do not connect, use File > Open edit... in LahLah Video and choose `lahlah-edit.json` from the episode's export folder.
 
 ## Course files
 

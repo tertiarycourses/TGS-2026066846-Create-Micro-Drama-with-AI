@@ -14,7 +14,7 @@ DEMO_PROMPT = ("Attach the two pictures first: the character sheet, then the emp
  "AVOID: readable text, logos, distorted hands, camera shake, looking into the lens.")
 
 TOOL = dict(
- id="higgsfield", name="Higgsfield", made_with="Another tool", writer="your AI assistant", clip_note="4 seconds or longer",
+ id="higgsfield", name="Higgsfield", made_with="Higgsfield", writer="your AI assistant", clip_note="4 seconds or longer",
  demo_prompt=DEMO_PROMPT,
  tools_short={3: "Your AI assistant · LahLah Drama · a spreadsheet", 4: "LahLah Drama for the prompts · Higgsfield for image, video, voice · a spreadsheet", 6: "Your AI assistant · LahLah Video · a spreadsheet"},
  admin_film="Higgsfield makes the character sheets, the clips and the voices from those prompts.",
@@ -59,3 +59,12 @@ TOOL["lab4_start"] = dict(
  body="In LahLah Drama open Prompts and press Rebuild from the shot list. Read the draft for each shot. Then press Export, stay on Meta Muse in step 2, press Save the Muse ZIP and unzip it. "
       "The button is named after Muse, but the pack works in Higgsfield too: prompts.txt holds one prompt per clip with its file name. The prompts say which pictures are still missing: you make those next.",
  expect="A folder with prompts.txt, and one prompt for every shot marked 'generate'. Compare the Shot 1 prompt with the one in the step below: which lines are the same?")
+
+# --- version 4 (three topics) ---
+TOOL["tools_short"].update({3: 'Your AI assistant · Higgsfield for the pictures · LahLah Drama · a spreadsheet', 4: "Higgsfield for video and voice · LahLah Drama's pack · a spreadsheet"})
+TOOL.update(lab3_tools='LahLah Drama for the script, shots, prompts and pack · your AI assistant to draft the script · Higgsfield (higgsfield.ai) to draw the sheets (or Claude with the higgsfield-reference-sheets skill) · a spreadsheet',
+ lab3_signin='Sign in to Higgsfield today: you draw your sheets in it. Your trainer tells you which plan or class credits to use. Read the price before each picture.',
+ lab4_signin='Stay signed in to Higgsfield and find the sheets you made in Lab 3. Your trainer tells you which plan or class credits to use for the clips.',
+ lab4_scenario='Your Pre-Production Pack is locked. Today Higgsfield films it. You attach the character set and the location set, paste one prompt per shot, judge each clip against its row, change one thing and log it. Then you make the voice lines.',
+ lab4_start=dict(body='In LahLah Drama open Film the shots, under 2 Production. Choose Higgsfield, press Download everything for Higgsfield and unzip the file. START-HERE.txt says what to do, prompts-ep01.txt holds one prompt per clip with its file name, and the pictures sit in character-set and location-set. Put TinSheet in the same folder.',
+  expect='One folder with every prompt, the character set and the location set. No prompt says a picture is missing. If one does, go back to that shot before you spend a credit on it.'))

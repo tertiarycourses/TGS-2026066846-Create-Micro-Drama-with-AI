@@ -11,7 +11,7 @@ Separate clips become one episode when the cuts, the sound and the look agree. C
 
 | Route | Who drives | Best for | Practical Exam |
 |---|---|---|---|
-| A. LahLah Video (the course route) | you, or Claude through its MCP server | LahLah Drama sends the clips, captions and end card to the timeline in one press | Task 4 asks for a screenshot of YOUR editing timeline with the episode in the preview: use A or B |
+| A. LahLah Video (the course route) | you, or Claude through its MCP server | LahLah Drama sends the clips, captions and end card to the timeline in one press | Task 3 asks for a screenshot of YOUR editing timeline with the episode in the preview: use A or B |
 | B. CapCut by hand | you | a good second choice if you know CapCut or cannot install LahLah Video | the CapCut timeline counts as your editing timeline |
 | C. All in Claude | Claude | a fast rough cut or a daily show; Higgsfield editing tools or local ffmpeg | finish or screenshot it in A or B for the exam |
 
@@ -50,7 +50,7 @@ Details, timings and settings are in `references/cinematic-finishing.md`.
 5. Flashback: Effects > a soft glow or dream filter on the flashback clips, and a white flash transition in and out.
 6. Last shot: freeze frame on the face, Adjust > Saturation all the way down, 2 s, then the typed end card.
 7. Audio: voices, room tone, SFX, music under the voices.
-8. Export 1080p, 30 fps, MP4. Screenshot the timeline with the episode in the preview (Practical Exam Task 4).
+8. Export 1080p, 30 fps, MP4. Screenshot the timeline with the episode in the preview (Practical Exam Task 3).
 
 ## Route C: entirely in Claude
 

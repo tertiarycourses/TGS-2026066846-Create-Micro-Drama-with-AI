@@ -25,7 +25,7 @@ SUBJECT: Mei Lin from image 1 (low ponytail, pale blue office shirt, rolled slee
 ACTION: she looks from the sale notice to the open tin and breathes out once.
 LIGHTING: one warm tungsten bulb above the counter, teal street light through the shutter slats.
 STYLE: [paste look.md]; photorealistic drama, shallow depth of field, 35mm film grain.
-REFERENCES: image 1 = MeiLinSheet, image 2 = TinSheet (open, one card missing), image 3 = ShopNight.
+REFERENCES: image 1 = MeiLinSheet, image 2 = ShopNight, image 3 = TinSheet (open, one card missing).
 CAST: Mei Lin, and nobody else.
 DIALOGUE: Mei Lin says, spoken in English exactly as written: "To who?"
 VOICE: Mei Lin - 27, quick and clipped, low and flat when hurt, Singapore English with clear consonants.

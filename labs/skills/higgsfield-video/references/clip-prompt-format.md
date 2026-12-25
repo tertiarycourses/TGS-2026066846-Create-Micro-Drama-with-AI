@@ -9,7 +9,7 @@
 | ACTION | yes (course) | ONE action per shot; in a multi-shot clip, one action per timed shot |
 | LIGHTING | yes (course) | Key source, direction, colour; same as the location plate |
 | STYLE | yes (course) | The look.md sentence, lens, grain |
-| REFERENCES | when attaching | "image 1 = MeiLinSheet, image 2 = TinSheet (open), image 3 = ShopNight, video 1 = clip 2 (continue from its last frame)" |
+| REFERENCES | when attaching | "image 1 = MeiLinSheet, image 2 = ShopNight, image 3 = TinSheet (open), video 1 = clip 2 (continue from its last frame)" |
 | CAST | when people appear | Every person in the clip, then "and nobody else" |
 | DIALOGUE | when someone speaks | Speaker, then the exact line in quotes, "spoken in English exactly as written" |
 | VOICE | when someone speaks | One fixed voice card per speaker |
